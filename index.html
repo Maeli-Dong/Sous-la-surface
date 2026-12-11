@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sans la mer, notre quotidien serait-il vraiment le même ?</title>
+  <meta name="description" content="Un récit immersif pour comprendre ce que la mer fait pour nous, même loin de la côte. Projet pédagogique, non officiel.">
+
+  <!-- Une seule famille : Jost, du très fin (100, titres) au léger (300, textes) — style japonais épuré -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@100..500&display=swap">
+
+  <link rel="preload" as="image" href="assets/accueil-vague-poster.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/partie-1.css">
+  <!-- <link rel="stylesheet" href="css/partie-2.css"> (chapitres du/de la binôme) -->
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- Décor, purement décoratif :
+       #ocean (WebGL : eau profonde, photo de la grotte, ondulations du curseur)
+       #scene3d (Three.js : bulles et poissons en 3D, avec perspective et brume) -->
+  <canvas id="ocean" aria-hidden="true"></canvas>
+  <canvas id="scene3d" aria-hidden="true"></canvas>
+  <!-- La grande bulle : à partir du chapitre 02, elle passe devant les textes et les fait apparaître -->
+  <div class="bubble" aria-hidden="true"></div>
+  <!-- Fioriture : une jauge de profondeur, fine, à gauche (un repère se déplace en descendant) -->
+  <div class="depth" aria-hidden="true"><span class="depth__mark"></span></div>
+
+  <header class="site-header">
+    <button class="btn btn--icon" id="motion-toggle" type="button" aria-pressed="false">
+      <span class="btn__icon" aria-hidden="true"></span><span class="visually-hidden">Mettre en pause les animations</span>
+    </button>
+    <!-- Fil de progression : une ligne verticale, un point par chapitre -->
+    <nav class="chapters" aria-label="Chapitres du récit">
+      <ol>
+        <li><a href="#chapitre-1" aria-current="true"><span class="chapters__label">01 · La question</span></a></li>
+        <li><a href="#chapitre-2"><span class="chapters__label">02 · La chaleur</span></a></li>
+        <li><a href="#chapitre-3"><span class="chapters__label">03 · Le CO₂</span></a></li>
+        <!-- Chapitres suivants à ajouter par le/la binôme -->
+      </ol>
+    </nav>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- ===================== CHAPITRE 01 · HERO ===================== -->
+    <!-- La scène reste collée à l'écran pendant qu'on descend : la vidéo remonte
+         doucement et l'eau sombre monte (on descend sous la surface), puis la grotte apparaît. -->
+    <section id="chapitre-1" class="chapter hero" aria-labelledby="titre-1">
+      <div class="hero__stage">
+        <div class="hero__media" aria-hidden="true">
+          <!-- Pas d'« autoplay » : le JS lance la vidéo seulement si le mouvement est autorisé -->
+          <video class="hero__video" muted loop playsinline preload="auto" poster="assets/accueil-vague-poster.jpg" width="1920" height="1080">
+            <source src="accueil-vague.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="hero__veil" aria-hidden="true"></div>
+
+        <!-- 3 lignes (sur grand écran) pour une lecture facile -->
+        <h1 id="titre-1" class="hero__title"><span class="hero__name">Sous la surface</span> <span class="hero__question">Sans la mer, notre quotidien serait-il vraiment le&nbsp;même&nbsp;?</span></h1>
+
+        <p class="hero__hint" aria-hidden="true">Défiler</p>
+
+        <div class="hero__foot">
+          <p class="hero__coords">Antalya<br>36,90° N — 30,71° E<br>COP31 · 2026</p>
+          <div class="hero__side">
+            <p class="hero__lede">On peut vivre à cent kilomètres de la côte et dépendre chaque jour de la mer. Descendons voir ce qu'elle fait pour nous.</p>
+            <a class="hero__dive" href="#chapitre-2">Plonger <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHAPITRE 02 · CHALEUR ===================== -->
+    <section id="chapitre-2" class="chapter chapter--chaleur" aria-labelledby="titre-2">
+      <header class="intro" data-bubble>
+        <p class="kicker">Chapitre 02</p>
+        <h2 id="titre-2" class="intro__title">
+          <span class="intro__line">La chaleur</span>
+          <span class="intro__line intro__line--soft">qu'on ne sent pas</span>
+        </h2>
+        <svg class="motif" viewBox="0 0 132 36" aria-hidden="true" focusable="false">
+          <path d="M2 36a20 20 0 0 1 40 0M9 36a13 13 0 0 1 26 0M16 36a6 6 0 0 1 12 0M46 36a20 20 0 0 1 40 0M53 36a13 13 0 0 1 26 0M60 36a6 6 0 0 1 12 0M90 36a20 20 0 0 1 40 0M97 36a13 13 0 0 1 26 0M104 36a6 6 0 0 1 12 0"/>
+        </svg>
+      </header>
+
+      <!-- Petit schéma au trait blanc (décoratif : l'info est dans le texte) -->
+      <div class="duo">
+        <div class="panel panel--left reveal">
+          <p class="panel__text">Nos émissions piègent de la chaleur autour de la planète. Pourtant, on n'en sent qu'une toute petite partie. Le reste plonge sous la surface&nbsp;: la mer l'absorbe en silence, jour après jour, comme une éponge géante.</p>
+        </div>
+        <figure class="sketch reveal" aria-hidden="true">
+          <svg viewBox="0 0 320 220" focusable="false">
+            <defs><marker id="pointe-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9"/></marker></defs>
+            <circle cx="56" cy="44" r="15"/>
+            <path d="M56 20v-9M56 68v9M32 44h-9M80 44h9M39 27l-6-6M73 27l6-6M39 61l-6 6M73 61l6 6"/>
+            <path d="M10 100q12.5-7 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0"/>
+            <path class="dash" d="M10 150H310M10 195H310"/>
+            <path marker-end="url(#pointe-2)" d="M72 62L138 160"/>
+            <path marker-end="url(#pointe-2)" d="M80 56L196 150"/>
+            <path marker-end="url(#pointe-2)" d="M88 50L252 134"/>
+            <rect x="276" y="16" width="12" height="54" rx="6"/>
+            <circle cx="282" cy="80" r="10"/>
+            <path d="M282 72V36"/>
+          </svg>
+        </figure>
+      </div>
+
+      <!-- Le chiffre clé : une carte de verre, comme un petit widget -->
+      <div class="panel stat reveal">
+        <p class="stat__claim">
+          <span class="stat__num">+90&nbsp;%</span>
+          <span class="stat__label">de la chaleur en trop <span class="pill">a été absorbée par l'océan</span> <span class="pill">depuis 1970.</span></span>
+        </p>
+        <figure class="stat__data">
+          <div class="heat-bar" role="img" aria-label="Répartition de la chaleur en excès entre 1971 et 2018 : océan 91 %, terres 5 %, glaces 3 %, atmosphère 1 %.">
+            <span class="heat-bar__seg heat-bar__seg--ocean" style="--v: 91; --i: 0"></span>
+            <span class="heat-bar__seg heat-bar__seg--land" style="--v: 5; --i: 1"></span>
+            <span class="heat-bar__seg heat-bar__seg--ice" style="--v: 3; --i: 2"></span>
+            <span class="heat-bar__seg heat-bar__seg--air" style="--v: 1; --i: 3"></span>
+          </div>
+          <figcaption>
+            <ul class="legend">
+              <li class="legend__item legend__item--on"><span class="legend__swatch heat-bar__seg--ocean"></span>91&nbsp;% océan</li>
+              <li class="legend__item"><span class="legend__swatch heat-bar__seg--land"></span>5&nbsp;% terres</li>
+              <li class="legend__item"><span class="legend__swatch heat-bar__seg--ice"></span>3&nbsp;% glaces</li>
+              <li class="legend__item"><span class="legend__swatch heat-bar__seg--air"></span>1&nbsp;% air</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="panel panel--right reveal">
+        <p class="panel__text">Si cette chaleur était restée dans l'air, nos étés seraient bien plus brûlants qu'ils ne le sont déjà. La mer encaisse à notre place. Et c'est elle qui se réchauffe.</p>
+      </div>
+    </section>
+
+    <!-- ===================== CHAPITRE 03 · CO2 ===================== -->
+    <section id="chapitre-3" class="chapter chapter--co2" aria-labelledby="titre-3">
+      <header class="intro" data-bubble>
+        <p class="kicker">Chapitre 03</p>
+        <h2 id="titre-3" class="intro__title">
+          <span class="intro__line">Le CO<sub>2</sub></span>
+          <span class="intro__line intro__line--soft">qui coule sous la surface</span>
+        </h2>
+        <svg class="motif" viewBox="0 0 132 36" aria-hidden="true" focusable="false">
+          <path d="M2 36a20 20 0 0 1 40 0M9 36a13 13 0 0 1 26 0M16 36a6 6 0 0 1 12 0M46 36a20 20 0 0 1 40 0M53 36a13 13 0 0 1 26 0M60 36a6 6 0 0 1 12 0M90 36a20 20 0 0 1 40 0M97 36a13 13 0 0 1 26 0M104 36a6 6 0 0 1 12 0"/>
+        </svg>
+      </header>
+
+      <!-- Petit schéma au trait blanc (décoratif : l'info est dans le texte) -->
+      <div class="duo">
+        <div class="panel panel--left reveal">
+          <p class="panel__text">Il y a aussi ce que l'on rejette sans le voir&nbsp;: le CO<sub>2</sub> de nos voitures, de notre chauffage, de nos usines. Une partie de ce gaz ne reste pas dans l'air. Elle se dissout dans la mer et descend vers les profondeurs.</p>
+        </div>
+        <figure class="sketch reveal" aria-hidden="true">
+          <svg viewBox="0 0 320 220" focusable="false">
+            <defs><marker id="pointe-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9"/></marker></defs>
+            <path d="M4 100H100M14 100V66L34 78V66L54 78V40H66V100"/>
+            <circle cx="62" cy="30" r="5"/>
+            <circle cx="74" cy="17" r="7"/>
+            <circle cx="92" cy="9" r="5"/>
+            <path class="dash" d="M100 14C122 18 132 30 136 40"/>
+            <circle cx="146" cy="48" r="6"/><circle cx="133" cy="48" r="4"/><circle cx="159" cy="48" r="4"/>
+            <circle cx="204" cy="66" r="6"/><circle cx="191" cy="66" r="4"/><circle cx="217" cy="66" r="4"/>
+            <path d="M100 100q10.5-7 21 0t21 0t21 0t21 0t21 0t21 0t21 0t21 0t21 0t21 0"/>
+            <path marker-end="url(#pointe-3)" d="M240 108V136"/>
+            <circle cx="240" cy="152" r="6"/><circle cx="227" cy="152" r="4"/><circle cx="253" cy="152" r="4"/>
+            <path class="dash" marker-end="url(#pointe-3)" d="M240 164V192"/>
+            <path d="M100 207Q150 197 205 206T310 204"/>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="panel stat reveal">
+        <p class="stat__claim">
+          <span class="stat__num">≈&nbsp;1/4</span>
+          <span class="stat__label">du CO<sub>2</sub> émis chaque année <span class="pill">est absorbé</span> <span class="pill">par l'océan.</span></span>
+        </p>
+        <figure class="stat__data">
+          <div class="co2-viz" role="img" aria-label="Sur quatre parts de CO₂ émises par les activités humaines, environ une est absorbée par l'océan.">
+            <span class="co2">CO₂</span>
+            <span class="co2">CO₂</span>
+            <span class="co2">CO₂</span>
+            <span class="co2 co2--sink">CO₂</span>
+          </div>
+          <figcaption class="co2-viz__caption">Sur quatre parts émises, environ une finit dissoute dans la mer.</figcaption>
+        </figure>
+      </div>
+
+      <div class="duo duo--reverse">
+        <figure class="sketch sketch--small reveal" aria-hidden="true">
+          <svg viewBox="0 0 120 50" focusable="false">
+            <path d="M30 25Q58 6 94 25Q58 44 30 25Z"/>
+            <path d="M30 25L12 12Q18 25 12 38L30 25"/>
+            <path d="M74 15Q69 25 74 35"/>
+            <circle cx="84" cy="22" r="1.8"/>
+            <path class="dash" d="M100 18h10M102 26h14M100 34h10"/>
+          </svg>
+        </figure>
+        <div class="panel panel--right reveal">
+          <p class="panel__text">Comme les forêts, l'océan est un puits de carbone&nbsp;: il ralentit le réchauffement, à Bruxelles comme à la côte. Mais ce CO<sub>2</sub> change la chimie de l'eau. La mer devient plus acide, et la vie marine en paie le prix.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHAPITRES 04+ · BINÔME ===================== -->
+    <!-- Les sections suivantes (acidité, vie marine, aires protégées, Agir) vont ici. -->
+
+  </main>
+
+
+  <script src="js/partie-1.js" defer></script>
+  <!-- <script src="js/partie-2.js" defer></script> -->
+</body>
+</html>

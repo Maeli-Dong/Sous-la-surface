@@ -1,0 +1,58 @@
+SOURCES — Projet « Si l'océan nous protège, qui protège l'océan ? »
+Partie 1 : chapitres 01 (accueil), 02 (chaleur), 03 (CO₂)
+Projet pédagogique, non officiel.
+
+========================================
+DONNÉES AFFICHÉES SUR LE SITE
+========================================
+
+Chapitre 02 · « + de 90 % de cette chaleur en trop a plongé dans l'océan depuis 1970 »
+  GIEC (2019), Rapport spécial sur l'océan et la cryosphère dans le contexte
+  du changement climatique (SROCC).
+  https://www.ipcc.ch/srocc/
+  Consulté le : ../../....  (À COMPLÉTER)
+
+Chapitre 02 · Répartition de la chaleur en excès, 1971-2018
+  (océan 91 %, terres 5 %, glaces 3 %, atmosphère 1 %)
+  GIEC (2021), 6e rapport d'évaluation, groupe de travail I, chapitre 7 :
+  « The Earth's energy budget, climate feedbacks and climate sensitivity ».
+  https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/
+  Consulté le : ../../....  (À COMPLÉTER)
+
+Chapitre 03 · « ≈ 1/4 du CO₂ est absorbé chaque année par l'océan »
+  (et la visualisation « 1 part sur 4 »)
+  Global Carbon Project (2024), Global Carbon Budget 2024.
+  https://globalcarbonbudget.org/
+  Consulté le : ../../....  (À COMPLÉTER)
+
+À recouper (signalé dans le dossier thématique) : vérifier les chiffres
+exacts dans les rapports avant la remise.
+
+========================================
+IMAGES
+========================================
+
+Vidéo des vagues (accueil)
+  fichier : accueil-vague.mp4 (image d'attente : assets/accueil-vague-poster.jpg)
+  Auteur / site / licence : À COMPLÉTER
+
+Photo de la grotte et du puits de lumière (chapitre 02)
+  fichier : assets/grotte.jpg
+  Auteur / site / licence : À COMPLÉTER
+
+Créés en code (pas de source externe) : poissons et bulles en 3D, schémas et illustrations au trait (SVG),
+particules, ondulations du curseur, cartes de verre.
+
+========================================
+BIBLIOTHÈQUE
+========================================
+
+Three.js r170 — three.js authors, licence MIT (https://threejs.org)
+  copie locale : js/vendor/three.module.min.js
+  utilisée pour les poissons et les bulles en 3D.
+
+========================================
+TYPOGRAPHIES
+========================================
+
+Jost — Owen Earl (indestructible type*), Google Fonts, licence SIL Open Font License

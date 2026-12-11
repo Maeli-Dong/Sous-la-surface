@@ -1,0 +1,255 @@
+/* =========================================================
+   base.css — système visuel commun au binôme
+   Variables = variables Figma (couleurs, typo, espacements)
+   + composants : bouton, fil de navigation, légende de donnée
+   ========================================================= */
+
+:root {
+  /* ---- Couleurs (palette Figma, utilisée pour le texte et les données ;
+     l'ambiance générale est un bleu nuit profond, sans couleur par section) ---- */
+  --color-ecume:  #E1E4ED; /* texte clair, écume          */
+  --color-brume:  #7F95AC; /* donnée secondaire           */
+  --color-lagon:  #4D7C84; /* donnée « océan »            */
+  --color-abysse: #1E4D57; /* profondeur                  */
+  --color-nuit:   #24374C; /* fond profond                */
+  --color-deep:   #050c16; /* fond d'ambiance (bleu nuit) */
+
+  /* Rôles */
+  --color-text: var(--color-nuit);
+  --color-text-inverse: var(--color-ecume);
+  --color-focus: #F2F4F8;
+
+  /* ---- Typographie ---- */
+  /* Une seule famille, style japonais épuré : Jost
+     - titres et grands chiffres : très fins (100–200), capitales très espacées
+     - textes : légers (300) */
+  --font-title: "Jost", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Jost", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+  --fw-title: 200;
+  --fw-text: 300;
+  --tracking-wide: 0.12em;   /* titres en capitales, très aérés */
+  --tracking-thin: 0.42em;   /* petites mentions espacées */
+
+  --fs-h2: clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem);      /* 36 px (Figma)     */
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-body: clamp(1rem, 0.92rem + 0.25vw, 1.125rem);  /* 18 px              */
+  --fs-small: 1rem;                                       /* jamais < 16 px    */
+  --lh-body: 1.5;
+
+  /* ---- Espacements ---- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --gutter: clamp(1.25rem, 0.5rem + 4vw, 5rem);
+
+  /* ---- Divers ---- */
+  --radius-s: 4px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --tap: 44px;
+  --rail: 3.5rem;   /* place réservée à droite pour le fil de navigation */
+}
+
+/* ---- Reset léger ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-weight: var(--fw-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background: var(--color-nuit);
+  overflow-x: clip;
+}
+img, svg, canvas { display: block; max-width: 100%; }
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: var(--fw-title);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  margin: 0 0 var(--space-s);
+  text-wrap: balance;
+}
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+p { margin: 0 0 var(--space-s); text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.18em; }
+.svg-defs { position: absolute; }
+
+/* ---- Accessibilité ---- */
+.skip-link {
+  position: fixed; left: var(--space-s); top: var(--space-s); z-index: 100;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--color-nuit); color: var(--color-ecume);
+  border-radius: var(--radius-s);
+  translate: 0 -200%;
+}
+.skip-link:focus { translate: 0 0; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; box-shadow: 0 0 0 6px var(--color-nuit); }
+main:focus { outline: none; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---- Petite mention au-dessus des titres ---- */
+.eyebrow {
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
+  font-weight: 300;
+  letter-spacing: var(--tracking-thin);
+  text-transform: uppercase;
+  margin-bottom: var(--space-xs);
+}
+
+/* =========================================================
+   COMPOSANT · Bouton
+   ========================================================= */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  min-height: var(--tap); padding: 0 var(--space-m);
+  font: 400 var(--fs-small) / 1 var(--font-text);
+  letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+  color: var(--color-nuit);
+  background: rgb(225 228 237 / 0.82);
+  border: 1px solid rgb(36 55 76 / 0.25);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+.btn:hover { background: var(--color-ecume); }
+
+/* Bouton rond, icône seule (le texte reste lu par les lecteurs d'écran) */
+.btn--icon {
+  width: var(--tap); padding: 0; justify-content: center;
+  color: var(--color-ecume);
+  background: rgb(10 22 34 / 0.35);
+  border-color: rgb(225 228 237 / 0.45);
+}
+.btn--icon:hover { background: rgb(225 228 237 / 0.18); }
+.btn--icon[aria-pressed="true"] { background: var(--color-ecume); color: var(--color-nuit); }
+.btn__icon { width: 0.7em; height: 0.8em; border-inline: 0.22em solid currentColor; }
+.btn[aria-pressed="true"] .btn__icon {
+  border: 0; width: 0; height: 0;
+  border-block: 0.4em solid transparent; border-left: 0.65em solid currentColor;
+  translate: 0.1em 0;
+}
+
+/* =========================================================
+   COMPOSANT · En-tête (bouton pause) + fil de navigation
+   Une ligne verticale à droite, un point par chapitre.
+   Le JS règle --progress (0 → 1) : la ligne se remplit en descendant.
+   Binôme : ajouter un <li> par chapitre, rien d'autre à changer.
+   ========================================================= */
+.site-header {
+  position: fixed; top: 0; right: 0; z-index: 10;
+  padding: var(--space-s) calc((var(--rail) - var(--tap)) / 2);
+  pointer-events: none;
+}
+.site-header > * { pointer-events: auto; }
+
+.chapters {
+  --progress: 0;
+  position: fixed; right: calc((var(--rail) - var(--tap)) / 2); top: 50%;
+  translate: 0 -50%;
+}
+.chapters ol {
+  position: relative;
+  display: flex; flex-direction: column; gap: clamp(1.25rem, 6vh, 3.5rem);
+  margin: 0; padding: 0;
+  list-style: none;
+}
+/* la ligne + sa partie remplie */
+.chapters ol::before,
+.chapters ol::after {
+  content: "";
+  position: absolute; left: 50%; top: calc(var(--tap) / 2); bottom: calc(var(--tap) / 2);
+  width: 1px; translate: -50% 0;
+  background: rgb(225 228 237 / 0.3);
+}
+.chapters ol::after {
+  background: var(--color-ecume);
+  transform-origin: top;
+  transform: scaleY(var(--progress));
+}
+.chapters a {
+  position: relative; z-index: 1;
+  display: grid; place-items: center;
+  width: var(--tap); height: var(--tap);
+  color: var(--color-ecume);
+  text-decoration: none;
+}
+/* le point */
+.chapters a::before {
+  content: "";
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--color-ecume);
+  background: #0a1722;
+  transition: scale 0.4s var(--ease-out), background-color 0.4s;
+}
+.chapters a:hover::before { scale: 1.4; }
+.chapters a[aria-current="true"]::before {
+  background: var(--color-ecume); scale: 1.6;
+  box-shadow: 0 0 12px rgb(225 228 237 / 0.7);
+}
+/* le nom du chapitre, à gauche du point (chapitre actif, survol, focus) */
+.chapters__label {
+  position: absolute; right: calc(100% - 0.25rem); top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font: 400 max(0.875rem, 14px) / 1 var(--font-text);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  text-shadow: 0 1px 8px rgb(5 18 30 / 0.9);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+/* comme sur la référence : seulement les points ; le nom apparaît au survol / focus */
+.chapters a:hover .chapters__label,
+.chapters a:focus-visible .chapters__label { opacity: 1; }
+
+@media (max-width: 40rem) {
+  :root { --rail: 2.75rem; }
+}
+
+/* =========================================================
+   COMPOSANT · Légende de donnée (source) — disponible pour le binôme
+   ========================================================= */
+.source {
+  margin: var(--space-m) 0 0;
+  padding-top: var(--space-xs);
+  border-top: 1px solid currentColor;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  opacity: 0.9;
+}
+.source::before { content: "↳ "; }
+
+/* =========================================================
+   Pied de page
+   ========================================================= */
+.site-footer {
+  position: relative; z-index: 4;
+  padding: var(--space-l) var(--gutter);
+  background: #0a1722;
+  color: var(--color-text-inverse);
+}
+.site-footer__legal { margin: 0; font-size: var(--fs-small); text-align: center; letter-spacing: 0.04em; }
+
+/* ---- Mouvement réduit : on coupe les transitions et animations CSS ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

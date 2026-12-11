@@ -1,0 +1,7 @@
+# Vidéo d'origine trop lourde pour GitHub (374 Mo > 100 Mo) et plus utilisée par le site
+video-accueil.mp4
+
+# Fichiers système / éditeur
+.DS_Store
+Thumbs.db
+desktop.ini

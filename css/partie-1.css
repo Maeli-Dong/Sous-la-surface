@@ -1,0 +1,581 @@
+/* =========================================================
+   partie-1.css — Chapitres 01 (hero), 02 (chaleur), 03 (CO₂)
+   ========================================================= */
+
+/* ---- Plans du décor ---- */
+#ocean, #scene3d {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+#ocean   { z-index: 0; }
+#scene3d { z-index: 1; }            /* bulles et poissons 3D, derrière le texte */
+main     { position: relative; z-index: 4; }
+html:not(.has-gl) #ocean { display: none; }
+html:not(.has-3d) #scene3d { display: none; }
+
+/* Fond de secours (sans WebGL) : la grotte, puis le bleu nuit */
+body {
+  background:
+    linear-gradient(to bottom, rgb(5 12 22 / 0.2), var(--color-deep) 85%) fixed,
+    url("../assets/grotte.jpg") center top / cover fixed,
+    var(--color-deep);
+}
+.has-gl body { background: var(--color-deep); }
+
+.chapter { position: relative; }
+sub { font-size: 0.62em; line-height: 0; vertical-align: -0.22em; }
+
+/* =========================================================
+   CHAPITRE 01 · HERO — la vidéo des vagues, la question au centre.
+   La scène reste collée à l'écran : en descendant, la vidéo zoome
+   vite et s'assombrit (on plonge). Le JS règle --dive de 0 à 1.
+   ========================================================= */
+.hero {
+  --dive: 0;
+  height: 165vh;
+  color: var(--color-ecume);
+}
+.hero__stage {
+  position: sticky; top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid; place-items: center;
+  background: rgb(4 14 26);
+  /* fin de la plongée : la scène s'efface, l'eau profonde (canvas) prend le relais */
+  opacity: calc(1 - max(0, var(--dive) - 0.85) / 0.15);
+}
+
+.hero__media {
+  position: absolute; inset: 0;
+  /* plongée : la surface remonte et l'on s'en approche (petit zoom) */
+  translate: 0 calc(var(--dive) * -30%);
+  scale: calc(1 + var(--dive) * 0.18);
+  transform-origin: 50% 40%;
+}
+.hero__video {
+  width: 100%; height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Voile : un peu de bleu nuit pour la lisibilité, puis l'eau profonde qui monte */
+.hero__veil {
+  position: absolute; inset: 0;
+  background:
+    /* l'eau sombre monte du bas de l'écran à mesure qu'on descend */
+    linear-gradient(to top, rgb(4 14 26) calc(var(--dive) * 140% - 40%), rgb(4 14 26 / 0) calc(var(--dive) * 140% + 5%)),
+    radial-gradient(ellipse at 50% 45%, rgb(5 16 30 / 0), rgb(5 16 30 / 0.45));
+  background-color: rgb(8 20 34 / 0.15);
+}
+
+/* Titre court « Sous la surface » très fin, en capitales très espacées,
+   puis la question en dessous, petite et espacée avec le carré vermillon
+   (style japonais épuré, référence « Silent Tides ») */
+.hero {
+  --vermillon: #e0573d;            /* un seul accent : le soleil levant, en tout petit */
+}
+.hero__title {
+  position: relative;
+  margin: 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+  font-size: min(clamp(2.6rem, 1rem + 5.6vw, 7.5rem), 14vh);
+  font-weight: 200;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  color: rgb(255 255 255 / 0.9);
+  text-shadow: 0 0 2rem rgb(4 16 28 / 0.35);
+  translate: 0 calc(var(--dive) * -18vh);       /* le titre remonte avec la surface */
+  scale: calc(1 + var(--dive) * 0.08);          /* et grandit un peu : on plonge vers lui */
+  opacity: calc(1 - var(--dive) * 1.8);
+}
+.hero__name { display: block; }
+@media (min-width: 48rem) {
+  .hero__name { white-space: nowrap; }
+}
+.hero__question {
+  display: flex; justify-content: center; align-items: baseline; gap: 1em;
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.88);
+}
+.hero__question::before {
+  content: "";
+  flex: none;
+  width: 0.5em; height: 0.5em;
+  background: var(--vermillon);
+  translate: 0 -0.15em;
+}
+
+/* Bas de l'écran : coordonnées à gauche, petit texte + bouton à droite */
+.hero__foot {
+  position: absolute;
+  left: var(--gutter); right: max(var(--gutter), calc(var(--rail) + 0.75rem)); bottom: clamp(1.25rem, 5vh, 3rem);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-l);
+  opacity: calc(1 - var(--dive) * 3);
+}
+.hero__coords {
+  margin: 0;
+  padding-left: var(--space-s);
+  border-left: 1px solid rgb(255 255 255 / 0.5);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 10px rgb(3 12 22 / 0.5);
+}
+.hero__side {
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-m);
+}
+.hero__lede {
+  position: relative;
+  max-width: 22rem; margin: 0;
+  padding-left: var(--space-s);
+  border-left: 1px solid rgb(255 255 255 / 0.5);
+  font-size: var(--fs-small);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 1px 10px rgb(3 12 22 / 0.55);
+}
+/* petit carré vermillon, comme un sceau */
+.hero__lede::after {
+  content: "";
+  position: absolute; left: var(--space-s); bottom: -1.1rem;
+  width: 0.55rem; height: 0.55rem;
+  background: var(--vermillon);
+}
+/* bouton en pilule, fin, comme « Enter the current » */
+.hero__dive {
+  display: inline-flex; align-items: center; gap: var(--space-s);
+  min-height: var(--tap);
+  padding: 0 1.6rem;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  background: rgb(255 255 255 / 0.06);
+  transition: background-color 0.4s;
+}
+.hero__dive span[aria-hidden] { display: inline-block; letter-spacing: 0; }
+.hero__dive:hover { background: rgb(255 255 255 / 0.18); }
+
+/* Ouverture : la question apparaît lentement, les lettres se resserrent */
+.js .hero__title { animation: title-in 2.6s var(--ease-out) 0.3s both; }
+.js .hero__foot  { animation: fade 1.8s ease 1.4s both; }
+@keyframes title-in { from { opacity: 0; filter: blur(10px); letter-spacing: 0.3em; } }
+@keyframes fade     { from { opacity: 0; } }
+
+.js .hero__dive span[aria-hidden] { animation: bob 2.6s ease-in-out infinite; }
+.is-paused .hero__dive span[aria-hidden] { animation-play-state: paused; }
+@keyframes bob { 50% { translate: 0 0.25em; } }
+
+@media (max-width: 48rem) {
+  .hero { height: 150vh; }
+  .hero__title { font-size: min(1.9rem + 3vw, 9vh); letter-spacing: 0.1em; }
+  .hero__question { letter-spacing: 0.16em; gap: 0.75em; }
+  .hero__foot { flex-direction: column; align-items: stretch; }
+  .hero__coords { display: none; }       /* sur petit écran : on garde l'essentiel */
+  .hero__side { align-items: flex-start; }
+}
+
+/* =========================================================
+   CHAPITRES 02 & 03 · style japonais épuré : beaucoup de vide,
+   titres très fins et très espacés, verre presque invisible,
+   un seul petit accent vermillon
+   ========================================================= */
+.chapter--chaleur,
+.chapter--co2 {
+  --vermillon: #e0573d;
+  position: relative;
+  display: flex; flex-direction: column;
+  gap: 30vh;
+  padding: 24vh max(var(--gutter), calc(var(--rail) + 0.75rem)) 34vh var(--gutter);
+  color: #fff;
+}
+
+/* ---- Ouverture du chapitre ---- */
+.intro {
+  min-height: 70vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.kicker {
+  margin: 0 0 var(--space-l);
+  font: 300 1rem / 1.4 var(--font-text);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+}
+.intro__title {
+  margin: 0;
+  font-size: clamp(2.6rem, 0.8rem + 6vw, 7.5rem);
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-shadow: 0 0 2rem rgb(2 10 20 / 0.5);
+}
+.intro__line { display: block; }
+/* 2e ligne : petite, très espacée, avec un trait et un carré vermillon */
+.intro__line--soft {
+  display: inline-flex; align-items: center; gap: var(--space-s);
+  margin-top: var(--space-l);
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 0.42em;
+  line-height: 1.6;
+}
+.intro__line--soft::before {
+  content: "";
+  flex: none;
+  width: 0.5rem; height: 0.5rem;
+  background: var(--vermillon);
+}
+
+/* ---- Verre presque invisible : un voile, un filet, à peine flou ---- */
+.panel {
+  position: relative;
+  width: min(100%, 30rem);
+  padding: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  border: 1px solid rgb(255 255 255 / 0.13);
+  border-radius: 0.25rem;
+  background: rgb(10 26 42 / 0.45);                 /* secours sans flou : assez sombre pour lire */
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .panel {
+    background: rgb(255 255 255 / 0.035);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+.panel--right { align-self: flex-end; }
+
+.panel__text {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  color: #fff;
+  text-shadow: 0 1px 10px rgb(0 12 28 / 0.7);       /* lisible même devant le faisceau clair */
+}
+
+/* ---- Le chiffre clé ---- */
+.stat {
+  align-self: center;
+  width: min(100%, 44rem);
+  display: grid;
+  gap: var(--space-l);
+}
+.stat__claim {
+  margin: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l);
+}
+.stat__num {
+  font: 100 clamp(4.5rem, 2rem + 7vw, 8rem) / 0.9 var(--font-title);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 2rem rgb(2 10 20 / 0.5);
+}
+.stat__label {
+  flex: 1 1 14rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 10px rgb(0 12 28 / 0.7);
+}
+/* pastilles : juste un contour fin */
+.pill {
+  display: inline-block;
+  padding: 0.3em 1em;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+}
+.stat__data { margin: 0; }
+
+/* =========================================================
+   LA GRANDE BULLE : elle suit le défilement à partir du chapitre 02,
+   passe devant chaque texte et le dévoile derrière elle (le JS règle
+   sa position et la découpe [clip-path] de chaque bloc)
+   ========================================================= */
+.bubble {
+  --size: clamp(150px, 19vw, 300px);
+  --bx: 50vw; --by: 120vh; --sx: 1; --sy: 1;
+  position: fixed; left: 0; top: 0; z-index: 5;
+  width: var(--size); height: var(--size);
+  translate: calc(var(--bx) - var(--size) / 2) calc(var(--by) - var(--size) / 2);
+  scale: var(--sx) var(--sy);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: var(--bo, 0);
+  /* reflet de la lumière, contre-reflet, bord irisé */
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.85) 0 2.5%, rgb(255 255 255 / 0) 7%),
+    radial-gradient(ellipse 28% 14% at 36% 22%, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0) 100%),
+    radial-gradient(circle at 68% 78%, rgb(255 255 255 / 0.2) 0 3%, rgb(255 255 255 / 0) 9%),
+    radial-gradient(circle, rgb(200 230 255 / 0.05) 0 55%, rgb(150 210 255 / 0.1) 76%, rgb(255 200 230 / 0.16) 90%, rgb(255 255 255 / 0.5) 98.5%, rgb(255 255 255 / 0) 100%);
+  box-shadow: inset 0 0 2.5rem rgb(170 220 255 / 0.18), 0 0 3rem rgb(170 220 255 / 0.08);
+}
+/* effet loupe : ce qui est derrière la bulle est un peu flouté et éclairci */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .bubble {
+    -webkit-backdrop-filter: blur(1px) brightness(1.35) saturate(1.3);
+    backdrop-filter: blur(1px) brightness(1.35) saturate(1.3);
+  }
+}
+html:not(.js) .bubble { display: none; }
+
+/* le dévoilement : visible derrière la bulle, fondu sur ~80 px, caché devant */
+.is-wiping {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--wipe) - 70px), transparent calc(var(--wipe) + 10px));
+  mask-image: linear-gradient(to right, #000 calc(var(--wipe) - 70px), transparent calc(var(--wipe) + 10px));
+}
+[data-from="right"].is-wiping {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - var(--wipe) - 70px), transparent calc(100% - var(--wipe) + 10px));
+  mask-image: linear-gradient(to left, #000 calc(100% - var(--wipe) - 70px), transparent calc(100% - var(--wipe) + 10px));
+}
+
+@media (max-width: 48rem) {
+  .chapter--chaleur, .chapter--co2 { gap: 18vh; }
+  .intro { min-height: 55vh; }
+  .intro__title { letter-spacing: 0.1em; }
+}
+
+/* =========================================================
+   Donnée 02 · barre de répartition de la chaleur
+   ========================================================= */
+.heat-bar {
+  display: flex;
+  width: 100%;
+  height: 6px;
+  margin: 0 0 var(--space-s);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.12);
+  overflow: hidden;
+}
+.heat-bar__seg { flex: 0 0 calc(var(--v) * 1%); transform-origin: left; }
+.js .heat-bar__seg { transform: scaleX(0); transition: transform 1.6s var(--ease-out) calc(0.5s + var(--i) * 0.3s); }
+.js .is-visible .heat-bar__seg { transform: none; }
+.heat-bar__seg--ocean { background: var(--color-lagon); }
+.heat-bar__seg--land  { background: var(--color-brume); }
+.heat-bar__seg--ice   { background: var(--color-ecume); }
+.heat-bar__seg--air   { background: var(--color-nuit); }
+
+.legend {
+  display: flex; flex-wrap: wrap; gap: var(--space-xs);
+  margin: var(--space-s) 0 0; padding: 0; list-style: none;
+}
+.legend__item {
+  display: flex; align-items: center; gap: var(--space-xs);
+  padding: 0.45em 1em;
+  border-radius: var(--radius-pill);
+  font-size: 1rem; font-weight: 300; letter-spacing: 0.06em;
+  border: 1px solid rgb(255 255 255 / 0.4);
+}
+.legend__item--on { background: #fff; color: var(--color-nuit); }
+.legend__swatch { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.7); }
+.legend__item--on .legend__swatch { border-color: var(--color-nuit); }
+
+/* =========================================================
+   Donnée 03 · 1 part de CO₂ sur 4 coule dans l'océan
+   ========================================================= */
+.co2-viz {
+  position: relative;
+  display: flex; justify-content: space-between; gap: var(--space-s);
+  width: min(100%, 22rem);
+  margin: 0 0 var(--space-s);
+  padding-bottom: 4rem;
+}
+/* la surface de l'eau */
+.co2-viz::after {
+  content: "";
+  position: absolute; left: -1rem; right: -1rem; top: 4rem; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5' fill='none' stroke='%23E1E4ED' stroke-opacity='.7' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x;
+}
+.co2 {
+  display: grid; place-items: center;
+  width: 3.4rem; aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgb(225 228 237 / 0.8);
+  font-size: 1rem; font-weight: 300;
+  background: rgb(225 228 237 / 0.06);
+}
+.co2--sink {
+  background: var(--color-lagon);
+  border-color: var(--color-ecume);
+  translate: 0 4rem;
+}
+.js .co2--sink { translate: 0 0; transition: translate 2.4s var(--ease-out) 0.8s; }
+.js .is-visible .co2--sink { translate: 0 4rem; }
+.co2-viz__caption { font-size: var(--fs-small); font-weight: 300; letter-spacing: 0.04em; }
+
+/* =========================================================
+   Fioritures discrètes (style japonais épuré)
+   ========================================================= */
+/* « Défiler » : un mot très espacé et un fil qui descend */
+.hero__hint {
+  position: absolute; left: 50%; bottom: clamp(1.25rem, 5vh, 3rem);
+  translate: -50% 0;
+  margin: 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-s);
+  font-size: 1rem; font-weight: 300;
+  letter-spacing: 0.42em; text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+  opacity: calc(1 - var(--dive) * 4);
+}
+.hero__hint::after {
+  content: "";
+  width: 1px; height: 3.5rem;
+  background: linear-gradient(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0));
+  transform-origin: top;
+}
+.js .hero__hint::after { animation: fil 2.8s ease-in-out infinite; }
+.is-paused .hero__hint::after { animation-play-state: paused; }
+@keyframes fil { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Jauge de profondeur : un trait fin gradué à gauche, un repère vermillon qui descend */
+.depth {
+  position: fixed; z-index: 3;
+  left: clamp(0.6rem, 1.4vw, 1.4rem); top: 22vh; bottom: 22vh;
+  width: 9px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.28)) center / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.3) 0 1px, transparent 1px 2.2vh) center / 5px 100% no-repeat;
+  pointer-events: none;
+}
+.depth__mark {
+  position: absolute; left: 50%; top: calc(var(--page, 0) * 100%);
+  width: 7px; height: 7px;
+  translate: -50% -50%;
+  background: #e0573d;
+}
+
+/* Au-dessus de chaque titre de chapitre : un fil vertical */
+.intro::before {
+  content: "";
+  width: 1px; height: 10vh;
+  margin-bottom: var(--space-l);
+  background: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0.6));
+}
+
+/* Sur chaque carte de verre : un petit sceau vermillon dans le coin
+   et un trait fin qui dépasse sous la carte */
+.panel::before {
+  content: "";
+  position: absolute; top: -4px; left: -4px;
+  width: 7px; height: 7px;
+  background: #e0573d;
+}
+.panel--right::before { left: auto; right: -4px; }
+.panel::after {
+  content: "";
+  position: absolute; left: 0; bottom: -1.25rem;
+  width: 3rem; height: 1px;
+  background: rgb(255 255 255 / 0.45);
+}
+.panel--right::after { left: auto; right: 0; }
+
+@media (max-width: 48rem) {
+  .hero__hint { display: none; }          /* le bouton « Plonger » suffit */
+  .depth { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero__hint::after { animation: none; transform: none; }
+}
+
+/* =========================================================
+   Contenu : apparition douce (la bulle, elle, dévoile les titres)
+   ========================================================= */
+.js .reveal {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity 1.8s ease, translate 2s var(--ease-out);
+}
+.js .reveal.is-visible { opacity: 1; translate: 0 0; }
+
+/* un texte et un petit schéma côte à côte */
+.duo {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.duo > .panel { flex: 0 1 30rem; }
+.duo--reverse > .panel { margin-left: auto; }
+
+/* =========================================================
+   Illustrations et schémas : un trait blanc très léger,
+   qui se dessine doucement quand on arrive dessus
+   ========================================================= */
+.sketch {
+  flex: 0 1 22rem;
+  margin: 0;
+}
+.sketch--small { flex-basis: 11rem; }
+.sketch svg,
+.motif {
+  display: block;
+  width: 100%; height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.5);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* pas de non-scaling-stroke : il casse le tracé pathLength (pointillés) */
+.sketch--small svg { stroke-width: 0.7; }
+.sketch .dash { stroke-dasharray: 2 7; stroke: rgb(255 255 255 / 0.35); }
+.sketch marker path { stroke: rgb(255 255 255 / 0.5); }
+
+/* le trait apparaît comme dessiné : un masque doux balaie de gauche à droite */
+.js .sketch svg,
+.js .motif {
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-size: 250% 100%;
+  mask-repeat: no-repeat;
+  mask-position: 100% 0;
+  transition: mask-position 3s var(--ease-out) 0.3s;
+}
+.js .sketch.is-visible svg,
+.js .is-visible .motif { mask-position: 0 0; }
+
+/* petit motif de vagues sous chaque titre */
+.motif {
+  width: 6.5rem;
+  margin-top: var(--space-l);
+  stroke: rgb(255 255 255 / 0.45);
+}
+
+@media (max-width: 48rem) {
+  .duo, .duo--reverse { flex-direction: column; align-items: stretch; gap: var(--space-xl); }
+  .duo--reverse { flex-direction: column-reverse; }
+  .sketch { width: min(100%, 18rem); align-self: flex-end; }
+  .sketch--small { width: 8rem; align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .sketch svg, .js .motif { mask-image: none; transition: none; }
+}
+
+/* =========================================================
+   Mouvement réduit : pas de zoom, la scène s'assombrit seulement
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .hero__media, .hero__title { translate: none; scale: none; }
+  .js .reveal { opacity: 1; translate: none; filter: none; }
+  .js .heat-bar__seg { transform: none; }
+  .js .co2--sink { translate: 0 4rem; }
+}
