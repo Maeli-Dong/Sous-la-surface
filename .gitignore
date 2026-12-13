@@ -5,3 +5,10 @@ video-accueil.mp4
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Originaux des sons, trop lourds et non chargés par la page (versions allégées : son-fond-marin.wav, son-vagues.wav)
+assets/366159__dcsfx__underwater-loop-amb.wav
+assets/446478__reinsamba__180403_breaking_waves_on_beach.wav
+
+# Lien local vers .agents/skills (Git sous Windows le recopierait en double)
+.claude/skills/

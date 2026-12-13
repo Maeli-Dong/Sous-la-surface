@@ -1,6 +1,8 @@
 SOURCES — Projet « Si l'océan nous protège, qui protège l'océan ? »
 Partie 1 : chapitres 01 (accueil), 02 (chaleur), 03 (CO₂)
 Projet pédagogique, non officiel.
+Version lisible sur le site : references.html (lien « Sources et crédits » à la fin du récit).
+Garder les deux à jour ensemble.
 
 ========================================
 DONNÉES AFFICHÉES SUR LE SITE
@@ -28,38 +30,38 @@ Chapitre 03 · « ≈ 1/4 du CO₂ est absorbé chaque année par l'océan »
 À recouper (signalé dans le dossier thématique) : vérifier les chiffres
 exacts dans les rapports avant la remise.
 
---- Partie 2 : chapitres 04 à 07 (sources vérifiées le 7 et le 10 déc. 2026) ---
+--- Partie 2 : suites des chapitres 02 et 03, chapitres 04 et 05 (sources vérifiées le 7 et le 10 déc. 2026) ---
 
-Chapitre 04 · « ≈ +30 % d'acidité depuis la révolution industrielle », pH 8,2 → 8,1,
+Chapitre 03, suite (zone crépusculaire) · « ≈ +30 % d'acidité depuis la révolution industrielle », pH 8,2 → 8,1,
   et ≈ 7,8 en 2100 si les émissions continuent (curseur du pH)
   NOAA, « Ocean acidification » (page mise à jour le 7 oct. 2026).
   https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification
   Consulté le : 07/12/2026
   Note : une baisse de 0,1 du pH ≈ +26 % ; la NOAA arrondit à « environ 30 % ».
 
-Chapitre 04 · « −2 % d'oxygène depuis les années 1950 » et
+Chapitre 03, suite (zone crépusculaire) · « −2 % d'oxygène depuis les années 1950 » et
   « ×4 pour le volume des eaux sans oxygène depuis les années 1960 »
   UICN, Issues brief « Ocean deoxygenation » (déc. 2019).
   https://iucn.org/resources/issues-brief/ocean-deoxygenation
   Consulté le : 10/12/2026
 
-Chapitre 05 · « 84,4 % de la surface des récifs coralliens a subi un stress
+Chapitre 02, suite (zone éclairée) · « 84,4 % de la surface des récifs coralliens a subi un stress
   thermique capable de les blanchir » (1er janv. 2023 → 30 sept. 2025)
   NOAA Coral Reef Watch, rapport sur le blanchissement (mis à jour le 2 juin 2026).
   https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php
   Consulté le : 10/12/2026
 
-Chapitre 05 · Montée de la mer : 2,0 mm/an en 1993 → 4,4 mm/an aujourd'hui
+Chapitre 02, suite (zone éclairée) · Montée de la mer : 2,0 mm/an en 1993 → 4,4 mm/an aujourd'hui
   NASA, Vital Signs « Global mean sea level » (pas de date sur la page).
   https://sealevel.nasa.gov/vital-signs/global-mean-sea-level/
   Consulté le : 10/12/2026
 
-Chapitre 06 · « 1,7 million de tonnes de plastique arrivées dans les océans en 2019 »
+Chapitre 04 (zone de minuit) · « 1,7 million de tonnes de plastique arrivées dans les océans en 2019 »
   OCDE, communiqué « Plastic pollution is growing relentlessly… » (22 févr. 2022, maj. 9 avr. 2025).
   https://www.oecd.org/en/about/news/press-releases/2022/02/plastic-pollution-is-growing-relentlessly-as-waste-management-and-recycling-fall-short.html
   Consulté le : 10/12/2026
 
-Chapitre 06 · COP31 : fin sans accord sur le « pacte d'Antalya », texte sur l'océan
+Chapitre 04 (zone de minuit) · COP31 : fin sans accord sur le « pacte d'Antalya », texte sur l'océan
   (défendu notamment par les Fidji) non retenu
   Carbon Brief, « COP31: Key outcomes agreed at the UN climate talks in Antalya »
   et « …for food, forests, oceans and nature » (nov. 2026).
@@ -67,7 +69,7 @@ Chapitre 06 · COP31 : fin sans accord sur le « pacte d'Antalya », texte sur l
   https://www.carbonbrief.org/cop31-key-outcomes-for-food-forests-oceans-and-nature-at-the-un-climate-talks-in-antalya
   Consulté le : 10/12/2026 (aucun texte officiel de la CCNUCC lu)
 
-Chapitre 06 · Graphique « Combien d'océan est protégé ? » (chiffres en direct : déc. 2026)
+Chapitre 04 (zone de minuit) · Graphique « Combien d'océan est protégé ? » (chiffres en direct : déc. 2026)
   - 9,73 % en aires marines protégées ; 1,45 % de la haute mer (61 % de l'océan)
     Protected Planet (PNUE-WCMC & UICN), page « Marine protected areas ».
     https://www.protectedplanet.net/en/thematic-areas/marine-protected-areas
@@ -77,13 +79,13 @@ Chapitre 06 · Graphique « Combien d'océan est protégé ? » (chiffres en dir
     https://www.cbd.int/gbf/targets/3
   Consulté le : 10/12/2026 — À REVÉRIFIER juste avant la remise (chiffres mis à jour en continu)
 
-Chapitre 06 et 07 · Traité sur la haute mer (accord BBNJ) : en vigueur le 17 janv. 2026,
+Chapitre 04 (zone de minuit) · Traité sur la haute mer (accord BBNJ) : en vigueur le 17 janv. 2026,
   première conférence des Parties du 11 au 22 janv. 2027 à New York (avancée réelle)
   Nations unies, site de l'accord BBNJ.
   https://www.un.org/bbnjagreement/en
   Consulté le : 07/12/2026
 
-Chapitre 07 · Liens « Agir » (à rouvrir avant la remise : sites toujours actifs ?)
+Chapitre 05 (le fond : agir) · Liens « Agir » (à rouvrir avant la remise : sites toujours actifs ?)
   https://www.lachambre.be · https://www.europarl.europa.eu/meps/fr/home
   https://surfrider.eu · https://seas-at-risk.org · https://www.breakfreefromplastic.org
 
@@ -95,12 +97,42 @@ Vidéo des vagues (accueil)
   fichier : accueil-vague.mp4 (image d'attente : assets/accueil-vague-poster.jpg)
   Auteur / site / licence : À COMPLÉTER
 
-Photo de la grotte et du puits de lumière (chapitre 02)
-  fichier : assets/grotte.jpg
-  Auteur / site / licence : À COMPLÉTER
-
+Dessinés par nous : sol, corail et algues du fond (assets/ground.svg, corall.svg, seaweed.svg).
 Créés en code (pas de source externe) : poissons et bulles en 3D, schémas et illustrations au trait (SVG),
 particules, ondulations du curseur, cartes de verre.
+
+========================================
+SONS (bouton « Activer le son », coupé par défaut)
+========================================
+
+Vagues sur la plage (en surface, à l'accueil ; laissent la place au fond sous-marin pendant la plongée)
+  « 180403_breaking_waves_on_beach.wav » — reinsamba, Freesound (mis en ligne le 5 nov. 2018)
+  https://freesound.org/people/reinsamba/sounds/446478/
+  Licence : Creative Commons Attribution - Pas d'utilisation commerciale 4.0 (CC BY-NC 4.0)
+  — https://creativecommons.org/licenses/by-nc/4.0/
+  → attribution obligatoire, usage non commercial seulement (projet pédagogique : OK)
+  Original : assets/446478__reinsamba__180403_breaking_waves_on_beach.wav (3 min 51, stéréo 44,1 kHz)
+  Version du site : assets/son-vagues.wav (extrait d'1 min à partir de 0:20, passé en mono 22 kHz,
+  fondu enchaîné pour une boucle sans couture)
+  Consulté le : 13/12/2026
+
+Fond sous-marin en boucle (sous l'eau)
+  « Underwater [Loop] AMB.wav » — DCSFX, Freesound (mis en ligne le 31 oct. 2016)
+  https://freesound.org/people/DCSFX/sounds/366159/
+  Licence : Creative Commons 0 (domaine public) — https://creativecommons.org/publicdomain/zero/1.0/
+  Original : assets/366159__dcsfx__underwater-loop-amb.wav (4 min)
+  Version du site : assets/son-fond-marin.wav (passé en mono 22 kHz, raccourci à une boucle d'1 min
+  avec fondu enchaîné pour une boucle sans couture)
+  Consulté le : 13/12/2026
+
+Mélodie de cloches (sous l'eau, très bas)
+  « We Listen - melody.wav » — thatjeffcarter, Freesound (mis en ligne le 17 janv. 2012)
+  https://freesound.org/people/thatjeffcarter/sounds/141865/
+  Licence : Creative Commons Attribution 4.0 (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+  → l'attribution est obligatoire (faite ici et sur references.html)
+  Original : assets/141865__thatjeffcarter__we-listen-melody.wav
+  Utilisé tel quel sur le site (fichier d'origine, non modifié), joué très bas.
+  Consulté le : 13/12/2026
 
 ========================================
 BIBLIOTHÈQUE

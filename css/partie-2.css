@@ -52,13 +52,11 @@
 .ph__shell svg {
   display: block; width: 100%; height: auto; overflow: visible;
   fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
-  opacity: calc(1 - var(--erode) * 0.55);
-  transition: opacity 0.8s ease;
+  opacity: calc(1 - var(--erode) * 0.55);  /* --erode est déjà amorti en JS : pas de transition CSS */
 }
 /* le trait se brise : de plus en plus de trous à mesure que le pH baisse */
 .ph__shell path {
   stroke-dasharray: calc(100 - var(--erode) * 92) calc(var(--erode) * 92);
-  transition: stroke-dasharray 0.9s var(--ease-out);
 }
 .ph__shell .ph__rib { stroke-width: 0.9; stroke-dasharray: calc(12 - var(--erode) * 10) calc(var(--erode) * 14); }
 
@@ -88,9 +86,6 @@
   .ph__play { flex-direction: column; align-items: stretch; }
   .ph__shell { align-self: center; width: 8rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ph__shell svg, .ph__shell path { transition: none; }
-}
 
 /* ---- Deux chiffres côte à côte (oxygène) ---- */
 .twin {
@@ -114,31 +109,56 @@
 .reef {
   --bleach: 0;
   position: absolute; left: 0; top: 0; bottom: 0;
-  width: clamp(6rem, 15vw, 13rem);
+  width: clamp(6rem, 17vw, 16rem);
   pointer-events: none;
 }
 .reef__stick {
-  position: sticky; top: calc(100vh - min(60vh, 28rem));
-  height: min(60vh, 28rem);
+  position: sticky; top: 0;
+  height: 100vh;                           /* toute la hauteur : les coraux sont coupés par le bas de l'écran */
 }
-.reef__svg {
-  display: block; width: 100%; height: 100%;
-  fill: none; stroke-linecap: round; stroke-linejoin: round;
+.reef__svg { display: block; width: 100%; height: 100%; overflow: hidden; }   /* coupe ce qui dépasse du bord de l'écran */
+/* Dessins pleins avec leur contour : une couleur vive par bouquet et un trait
+   plus sombre, qui se mélangent au blanc os en descendant (--bleach). */
+.reef__c {
+  --c: #e0573d;
+  --bone: #f1efe8;
+  fill: color-mix(in oklab, var(--c) calc(100% - var(--bleach) * 100%), var(--bone));
+  stroke: color-mix(in oklab, color-mix(in oklab, var(--c) 65%, #24374c) calc(100% - var(--bleach) * 100%), color-mix(in oklab, var(--bone) 70%, #24374c));
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.6s linear, stroke 0.6s linear;
 }
-.reef__c { transition: stroke 0.6s linear; }
-/* couleurs vives → blanc os : on mélange chaque couleur avec l'écume */
-.reef__c--a { stroke: color-mix(in oklab, #e0573d calc(100% - var(--bleach) * 100%), #f1efe8); stroke-width: 7; }
-.reef__c--b { stroke: color-mix(in oklab, #d9849a calc(100% - var(--bleach) * 100%), #f1efe8); stroke-width: 3; }
-.reef__c--c { stroke: color-mix(in oklab, #e3a35f calc(100% - var(--bleach) * 100%), #f1efe8); stroke-width: 4; }
-.reef__c--d { stroke: color-mix(in oklab, #c9685c calc(100% - var(--bleach) * 100%), #f1efe8); stroke-width: 5; }
-.reef__svg { opacity: calc(0.9 - var(--bleach) * 0.25); }
+.reef__c--flat { stroke: none; }          /* formes de coral long : le contour vient de .reef__line */
+.reef__line { fill: none; }
+.reef__c--a { --c: #e0573d; --bone: #f1efe8; }   /* chaque couleur blanchit vers un blanc os un peu différent */
+.reef__c--b { --c: #d9849a; --bone: #dcd8ce; }
+.reef__c--c { --c: #e3a35f; --bone: #e8e5dc; }
+.reef__c--d { --c: #c9685c; --bone: #cfcbc1; }
+.reef__svg { opacity: calc(0.85 - var(--bleach) * 0.2); }
+/* Les coraux se balancent doucement autour de leur pied (caché derrière le bord),
+   chacun à son rythme. Arrêt avec le bouton pause ; immobiles en mouvement réduit. */
+.reef__sway {
+  transform-box: view-box;                 /* pivot donné dans les unités du dessin (viewBox 300 × 760) */
+  animation: reef-sway 9s ease-in-out infinite alternate;
+}
+.reef__sway--1 { transform-origin: 0 230px;     animation-duration: 8s;  animation-delay: -2s; }   /* gauche, en haut */
+.reef__sway--2 { transform-origin: 0 760px;     animation-duration: 10s; animation-delay: -6s; }   /* gauche, en bas */
+.reef__sway--3 { transform-origin: 300px 380px; animation-duration: 9s;  animation-delay: -4s; animation-direction: alternate-reverse; }
+.reef__sway--4 { transform-origin: 300px 760px; animation-duration: 11s; animation-delay: -1s; animation-direction: alternate-reverse; }
+@keyframes reef-sway { from { rotate: -2deg; } to { rotate: 2.5deg; } }
+.is-paused .reef__sway { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .reef__sway { animation: none; }
+}
+/* à droite : collé au bord (le fil de navigation passe devant) */
+.reef--right { left: auto; right: 0; }
 
-/* le contenu du chapitre laisse la place aux coraux sur grand écran */
+/* le contenu du chapitre laisse la place aux coraux (des deux côtés) sur grand écran */
 @media (min-width: 64rem) {
-  .chapter--recifs { padding-left: calc(var(--gutter) + clamp(6rem, 15vw, 13rem)); }
+  .chapter--recifs { padding-inline: calc(var(--gutter) + clamp(6rem, 17vw, 16rem)); }
 }
 @media (max-width: 48rem) {
-  .reef { width: 5.5rem; opacity: 0.55; }    /* derrière le texte : les cartes de verre gardent la lecture */
+  .reef { width: 5.5rem; opacity: 0.4; }     /* derrière le texte (formes pleines) : les cartes de verre gardent la lecture */
 }
 
 /* ---- Montée de la mer : deux barres verticales ---- */
@@ -359,6 +379,46 @@
   background: var(--vermillon);
 }
 
+/* ---- Lien vers la page des sources (references.html) ---- */
+.agir__refs { align-self: center; margin: 0; }
+.agir__refs-link {
+  display: inline-flex; align-items: center;
+  min-height: var(--tap);
+  font-size: var(--fs-small); font-weight: 300;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-underline-offset: 0.4em;
+}
+.agir__refs-link:hover { text-decoration-color: var(--vermillon); }
+
+/* ---- Pied de page (index) : sans bande sombre, il prolonge le fond marin ---- */
+body > .site-footer {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 0 var(--space-l);
+  padding-block: var(--space-s);
+  background: none;                        /* on voit le dégradé (nuit) à travers : pas de coupure */
+}
+.site-footer__link {
+  display: inline-flex; align-items: center;
+  min-height: var(--tap);
+  color: inherit;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-underline-offset: 0.3em;
+}
+.site-footer__link:hover { text-decoration-color: var(--vermillon); }
+
+/* ---- Bouton du son, sous le bouton pause ---- */
+.site-header { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-xs); }
+.sound-toggle[hidden] { display: none; }
+.sound-toggle__icon {
+  width: 1.25rem; height: 1.25rem;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.sound-toggle__waves { display: none; }
+.sound-toggle[aria-pressed="true"] .sound-toggle__waves { display: inline; }
+.sound-toggle[aria-pressed="true"] .sound-toggle__off { display: none; }
+
 /* =========================================================
    Les déchets qui coulent (chapitre 04 → fond du chapitre 05)
    Couche fixe derrière le texte ; js/partie-2.js les fait descendre
@@ -383,17 +443,21 @@
   stroke-linecap: round; stroke-linejoin: round;
 }
 .trash__item { will-change: transform; }
-.trash__item--bouteille, .seabed__trash--bouteille { width: clamp(1.9rem, 3.2vw, 3rem); aspect-ratio: 40 / 100; }
-.trash__item--sac,       .seabed__trash--sac       { width: clamp(3.6rem, 7vw, 6rem);    aspect-ratio: 1; }
-.trash__item--film,      .seabed__trash--film      { width: clamp(4rem, 8vw, 7rem);  aspect-ratio: 110 / 50; }
+.trash__item--bouteille, .seabed__trash--bouteille { width: clamp(1.4rem, 3.2vw, 3rem); aspect-ratio: 40 / 100; }
+.trash__item--sac,       .seabed__trash--sac       { width: clamp(2.6rem, 7vw, 6rem);    aspect-ratio: 1; }
+.trash__item--film,      .seabed__trash--film      { width: clamp(3rem, 8vw, 7rem);  aspect-ratio: 110 / 50; }
 
-/* ---- Le fond ---- */
+/* ---- Le fond : sol (ground.svg), coraux (corall.svg), algues (seaweed.svg) ----
+   Le sol est une cuvette : haut sur les bords, plat entre 20 % et 80 % de la largeur.
+   Chaque élément est posé sur la ligne du sol : --gx = position, --gy = hauteur du sol
+   à cet endroit (0 = haut du dessin, 1 = bas), mesurée sur le tracé de ground.svg. */
 .chapter--agir {
-  --seabed-h: clamp(11rem, 24vh, 16rem);
+  --seabed-h: clamp(14rem, 30vh, 21rem);
   padding-bottom: calc(var(--seabed-h) + 8vh);
 }
 .seabed {
-  --floor: calc(1.5rem + 28px);            /* hauteur de la ligne du sol depuis le bas */
+  --floor-b: 1rem;                          /* marge sous le sol */
+  --floor-h: clamp(3rem, 7vw, 6.5rem);      /* hauteur du dessin du sol */
   position: absolute; left: 0; right: 0; bottom: 0;
   height: var(--seabed-h);
   color: rgb(255 255 255 / 0.55);
@@ -405,16 +469,59 @@
   fill: none; stroke: currentColor; stroke-width: 1.3;
   stroke-linecap: round; stroke-linejoin: round;
 }
-.seabed__floor { left: 0; bottom: 1.5rem; width: 100%; height: 60px; }
-.seabed__floor path { vector-effect: non-scaling-stroke; }
-.seabed__plant { bottom: calc(var(--floor) - 6px); }
-.seabed__plant--a { left: 6%;  width: clamp(7rem, 15vw, 12rem); aspect-ratio: 160 / 220; }
-.seabed__plant--b { left: 60%; width: clamp(5.5rem, 12vw, 10rem); aspect-ratio: 130 / 220; }
-.seabed__plant--c { left: 84%; width: clamp(3rem, 6vw, 5.5rem); aspect-ratio: 80 / 120; }
+.seabed svg path { vector-effect: non-scaling-stroke; }
+.seabed__floor { left: 0; bottom: var(--floor-b); width: 100%; height: var(--floor-h); }
 
-/* Version immobile (mouvement réduit ou sans JS) : les déchets sont déjà posés */
-.seabed__trash { top: auto; bottom: calc(var(--floor) - 8px); }
-.seabed__trash--bouteille { left: 18%; transform: rotate(-62deg); transform-origin: 50% 100%; }
-.seabed__trash--sac       { left: 66%; }
-.seabed__trash--film      { left: 40%; }
+/* posé sur le sol, centré sur --gx (légèrement enfoncé) */
+.seabed__weed,
+.seabed__coral,
+.seabed__trash {
+  left: var(--gx);
+  top: auto;
+  bottom: calc(var(--floor-b) + var(--floor-h) * (1 - var(--gy)) - 4px);
+  translate: -50% 0;
+}
+.seabed__weed  { width: clamp(4.5rem, 12vw, 10rem); aspect-ratio: 164 / 287; }
+.seabed__weed--b { width: clamp(3.8rem, 10vw, 8.5rem); }
+.seabed__coral { width: clamp(4.2rem, 11vw, 9.5rem); aspect-ratio: 231 / 276; }
+.seabed__coral--b { width: clamp(2.8rem, 7vw, 6rem); }
+
+/* Les algues ondulent doucement : toute la plante autour de son pied,
+   et chaque feuille un peu à son rythme. */
+.seabed__weed--a { transform-origin: 99% 100%; }   /* pied du dessin : en bas à droite */
+.seabed__weed--b { transform-origin: 1% 100%; }    /* dessin retourné : en bas à gauche */
+.seabed__weed {
+  animation: weed-sway 7s ease-in-out infinite alternate;
+}
+.seabed__weed--b { animation-duration: 8.5s; animation-delay: -3s; }
+.weed__leaf {
+  transform-box: fill-box;
+  animation: leaf-sway 4.5s ease-in-out infinite alternate;
+}
+.weed__leaf--1 { transform-origin: 58% 100%; }
+.weed__leaf--2 { transform-origin: 32% 100%; animation-duration: 5.2s; animation-delay: -1.6s; }
+.weed__leaf--3 { transform-origin: 100% 68%; animation-duration: 6s;   animation-delay: -2.8s; }
+@keyframes weed-sway { from { rotate: -5deg; } to { rotate: 6deg; } }
+@keyframes leaf-sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+.is-paused .seabed__weed,
+.is-paused .weed__leaf { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .seabed__weed, .weed__leaf { animation: none; }
+}
+
+/* Version immobile (mouvement réduit ou sans JS) : les déchets sont déjà posés, au-dessus du trait */
+.seabed__trash { bottom: calc(var(--floor-b) + var(--floor-h) * (1 - var(--gy)) + 3px); }
+.seabed__trash--bouteille { transform: rotate(-62deg); transform-origin: 50% 100%; }
 .has-trash .seabed__trash { display: none; }   /* les déchets qui tombent prennent le relais */
+
+/* ---- Sources sous les données (composant .source de base.css, rendu plus discret) ---- */
+.chapter .source {
+  max-width: 40rem;
+  border-top-color: rgb(255 255 255 / 0.25);
+  font-weight: 300;
+  line-height: 1.6;
+  opacity: 1;
+  color: rgb(255 255 255 / 0.85);
+}
+.chapter .source a { text-decoration-color: rgb(255 255 255 / 0.45); }
+.chapter .source a:hover { text-decoration-color: var(--vermillon); }

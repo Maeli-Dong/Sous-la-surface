@@ -1,0 +1,162 @@
+/* =========================================================
+   references.css — page « Sources et crédits » (references.html)
+   Même ambiance que le récit : bleu nuit, Jost très fin, beaucoup
+   de vide, un seul accent vermillon. Utilise les variables de base.css.
+   ========================================================= */
+
+.refs-page {
+  --vermillon: #e0573d;
+  color: #fff;
+  background: linear-gradient(180deg, var(--color-abysse) 0%, var(--color-nuit) 32rem) var(--color-nuit);
+  min-height: 100vh;
+}
+
+/* ---- Retour au récit ---- */
+.refs-top {
+  padding: var(--space-m) var(--gutter) 0;
+}
+.refs-back {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  min-height: var(--tap);
+  font-size: var(--fs-small); font-weight: 300;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  text-decoration: none;
+}
+.refs-back::before { content: "←"; letter-spacing: 0; }
+.refs-back:hover { text-decoration: underline; text-decoration-color: var(--vermillon); }
+
+/* ---- Contenu ---- */
+.refs {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 18vh;
+}
+
+.refs__intro {
+  padding: 14vh 0 10vh;
+  text-align: center;
+}
+.refs__kicker {
+  display: inline-flex; align-items: center; gap: var(--space-s);
+  margin: 0 0 var(--space-l);
+  font-size: var(--fs-small); letter-spacing: var(--tracking-thin); text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+}
+.refs__kicker::before {
+  content: ""; width: 0.5rem; height: 0.5rem; background: var(--vermillon);
+}
+.refs__title {
+  margin: 0;
+  font-size: clamp(2.6rem, 1rem + 6vw, 6rem);
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+.refs__title-soft {
+  display: block;
+  margin-top: var(--space-m);
+  font-size: 1rem; font-weight: 300; letter-spacing: var(--tracking-thin);
+}
+.refs__lede {
+  max-width: 34rem;
+  margin: var(--space-l) auto 0;
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* ---- Sommaire ---- */
+.refs__toc ol {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs) var(--space-m);
+  margin: 0 0 12vh; padding: 0;
+  list-style: none;
+}
+.refs__toc a {
+  display: inline-flex; align-items: center;
+  min-height: var(--tap);
+  font-size: var(--fs-small); letter-spacing: 0.12em;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 0.35em;
+}
+.refs__toc a:hover { text-decoration-color: var(--vermillon); }
+
+/* ---- Une zone ---- */
+.refs__zone {
+  padding-top: var(--space-l);
+  margin-bottom: 12vh;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  scroll-margin-top: var(--space-l);
+}
+.refs__zone h2 {
+  display: flex; align-items: baseline; gap: var(--space-m);
+  margin-bottom: var(--space-l);
+  font-weight: 100;
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3rem);
+}
+.refs__num {
+  font-size: 1rem; font-weight: 300; letter-spacing: 0.2em;
+  color: var(--vermillon);
+}
+.refs__text { color: rgb(255 255 255 / 0.9); margin-bottom: var(--space-l); }
+
+.refs__list {
+  display: grid; gap: var(--space-l);
+  margin: 0; padding: 0;
+  list-style: none;
+}
+
+/* ---- Une référence ---- */
+.ref {
+  padding-left: var(--space-m);
+  border-left: 1px solid rgb(255 255 255 / 0.3);
+}
+.ref p { margin: 0 0 var(--space-2xs); }
+.ref__use {
+  font-weight: 400;
+  color: #fff;
+}
+.ref__cite { color: rgb(255 255 255 / 0.9); }
+.ref__cite cite { font-style: italic; }
+.ref code { font-size: 0.95em; }
+.ref__url { overflow-wrap: anywhere; }
+.ref__url a {
+  display: inline-block;
+  padding-block: 0.6rem;                    /* zone tactile ≥ 44 px */
+  line-height: 1.5;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-underline-offset: 0.3em;
+}
+.ref__url a:hover { text-decoration-color: var(--vermillon); }
+.ref__date,
+.ref__note {
+  font-size: var(--fs-small);
+  letter-spacing: 0.03em;
+  color: rgb(255 255 255 / 0.85);
+}
+.ref__note { margin-top: var(--space-xs); font-style: italic; }
+/* À compléter avant la remise : bien visible pour ne pas l'oublier */
+.ref__date--todo {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  color: #fff;
+}
+.ref__date--todo::before {
+  content: ""; width: 0.5rem; height: 0.5rem; flex: none;
+  border: 1px solid var(--vermillon);
+}
+
+.refs__back-end { text-align: center; margin: 0; }
+
+/* Le pied de page de base.css (« Projet pédagogique, non officiel ») */
+.refs-page .site-footer { background: rgb(5 12 22 / 0.6); }
+
+/* ---- Apparition : les blocs montent doucement en fondu (js/references.js) ----
+   Comme .reveal dans le récit, avec une montée plus marquée. Sans JS : rien n'est caché. */
+.refs-js .refs-reveal {
+  opacity: 0;
+  translate: 0 4rem;                       /* monte de plus bas */
+  transition: opacity 1.2s ease, translate 1.6s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 0.12s);
+}
+.refs-js .refs-reveal.is-in { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .refs-js .refs-reveal { opacity: 1; translate: none; transition: none; }
+}

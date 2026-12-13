@@ -39,6 +39,7 @@
   const hero = document.getElementById('chapitre-1');
   const ch2 = document.getElementById('chapitre-2');
   const ch3 = document.getElementById('chapitre-3');
+  const ch5 = document.getElementById('chapitre-5');   // « Agir » (partie 2) : la grande bulle y éclate
   const video = hero.querySelector('.hero__video');
   const nav = document.querySelector('.chapters');
 
@@ -49,7 +50,7 @@
     vs: scrollY,         // défilement « lissé » (inertie des plans lointains)
     vel: 0,              // vitesse de défilement lissée (px/s)
     t: 0,
-    heroTop: 0, heroEnd: 0, s2: 0, s3: 0, s3e: 0, end: 0,
+    heroTop: 0, heroEnd: 0, s2: 0, s3: 0, s3e: 0, s5: 0, end: 0,
   };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const clamp01 = (v) => clamp(v, 0, 1);
@@ -64,6 +65,7 @@
     S.s2 = docTop(ch2);
     S.s3 = docTop(ch3);
     S.s3e = S.s3 + ch3.offsetHeight;
+    S.s5 = ch5 ? docTop(ch5) : S.end;   // début du chapitre « Agir » : la bulle y éclate
     S.end = root.scrollHeight;
   }
 
@@ -193,7 +195,7 @@
       const dx = x - lastPointer.x, dy = y - lastPointer.y;
       const dist = Math.hypot(dx, dy);
       const steps = Math.min(30, Math.ceil(dist / CELL));
-      const amp = Math.min(22, 6 + dist * 0.15);
+      const amp = Math.min(14, 4 + dist * 0.1);
       for (let s = 1; s <= steps; s++) {
         Ripple.disturb(lastPointer.x + (dx * s) / steps, lastPointer.y + (dy * s) / steps, amp / Math.sqrt(steps));
       }
@@ -208,7 +210,7 @@
   /* =========================================================
      3. L'eau en WebGL (shader écrit à la main)
      Pas de lumière ajoutée : seulement le dégradé de profondeur
-     écume → brume → lagon → abysse → nuit (palette Figma),
+     lagon → abysse → nuit (palette Figma),
      des particules en suspension et les ondulations du curseur.
      ========================================================= */
   const VERT = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }';
@@ -257,21 +259,18 @@ void main(){
   float hD = texture2D(uRip, ruv + vec2(0.0, uRipTexel.y)).r;
   vec2 grad = vec2(hR - hL, hD - hU);
 
-  vec2 doc = p + grad * 30.0 + vec2(0.0, uScroll);
+  vec2 doc = p + grad * 16.0 + vec2(0.0, uScroll);
   float y = doc.y;
   float sy = clamp(p.y / vh, 0.0, 1.0);
 
   // ---- dégradé de profondeur (palette Figma), accroché aux chapitres :
-  // écume (surface, fin du hero) → brume → lagon (ch. 02) → abysse (ch. 03) → nuit (suite).
+  // lagon (fin du hero et ch. 02) → abysse (ch. 03) → nuit (suite).
+  // (l'écume et la brume, trop claires après la vidéo, ne sont plus utilisées dans le fond)
   // Chaque couleur se fond dans la suivante : aucune coupure entre les chapitres.
-  vec3 cEcume  = vec3(0.882, 0.894, 0.929);   // #E1E4ED
-  vec3 cBrume  = vec3(0.498, 0.584, 0.675);   // #7F95AC
   vec3 cLagon  = vec3(0.302, 0.486, 0.518);   // #4D7C84
   vec3 cAbysse = vec3(0.118, 0.302, 0.341);   // #1E4D57
   vec3 cNuit   = vec3(0.141, 0.216, 0.298);   // #24374C
-  vec3 col = cEcume;
-  col = mix(col, cBrume,  smoothstep(uStops.x - vh * 1.0,  uStops.x - vh * 0.45, y));
-  col = mix(col, cLagon,  smoothstep(uStops.x - vh * 0.45, uStops.x + vh * 0.05, y));
+  vec3 col = cLagon;
   col = mix(col, cAbysse, smoothstep(uStops.y - vh * 0.7,  uStops.y + vh * 0.3,  y));
   col = mix(col, cNuit,   smoothstep(uStops.z - vh * 0.7,  uStops.z + vh * 0.3,  y));
   col *= 1.0 - 0.06 * sy;                      // à peine plus sombre vers le bas de l'écran
@@ -280,7 +279,7 @@ void main(){
   col += vec3(0.6, 0.75, 0.9) * (motes(p, 0.35, 34.0, 0.05, t) * 0.07 + motes(p, 1.25, 90.0, 0.045, t) * 0.12);
 
   // ---- relief des ondulations du curseur
-  col += (-grad.x * 0.8 - grad.y * 1.0) * 0.3;          // discret : un léger reflet, pas un relief marqué
+  col += (-grad.x * 0.8 - grad.y * 1.0) * 0.16;         // très discret : un léger reflet, pas un relief marqué
 
   // vignette légère + grain de pellicule
   vec2 q = p / uView - 0.5;
@@ -732,19 +731,22 @@ void main(){
   addEventListener('resize', resizeAll);
   if (document.fonts) document.fonts.ready.then(resizeAll);
 
-  /* ---------- La grande bulle (chapitres 02 et 03) ----------
+  /* ---------- La grande bulle (du chapitre 02 jusqu'à « Agir ») ----------
      1. Les TITRES [data-bubble] : chacun a une « avancée » p (0 → 1) liée au
         défilement ; la bulle le traverse et le dévoile derrière elle
         (masque CSS au bord fondu). Une fois dévoilé, il reste visible.
      2. Sinon, elle tourne lentement autour du bloc le plus proche du milieu
         de l'écran (cartes de texte, schémas)…
      3. …ou se balade librement, de droite à gauche et de haut en bas.
+     4. En approchant du chapitre « Agir », elle rejoint son titre et éclate
+        (.is-popping). Si l'on remonte, elle revient.
      Sans JS, en mouvement réduit ou en pause : tout est visible, pas de bulle. */
   const bubbleEl = document.querySelector('.bubble');
   const bTargets = [...document.querySelectorAll('[data-bubble]')]
     .map((el) => ({ el, max: 0, fromRight: el.dataset.from === 'right' }));
-  const orbitEls = [...document.querySelectorAll('.chapter--chaleur .panel, .chapter--co2 .panel, .sketch')];
-  const B = { x: innerWidth * 0.62, y: innerHeight * 1.2, a: 0 };
+  const orbitEls = [...document.querySelectorAll('.chapter--chaleur .panel, .chapter--co2 .panel, .chapter--p2:not(.chapter--agir) .panel, .sketch')];
+  const agirTitle = document.querySelector('#chapitre-5 .intro__title');
+  const B = { x: innerWidth * 0.62, y: innerHeight * 1.2, a: 0, popped: false };
 
   function updateBubble(dt, still) {
     if (!bubbleEl) return;
@@ -775,13 +777,30 @@ void main(){
       }
     }
 
-    // la bulle n'existe que des chapitres 02 à 03
+    // la bulle apparaît au chapitre 02 et reste jusqu'au chapitre « Agir », où elle éclate
     const mid = S.scroll + S.vh * 0.5;
-    const zone = smooth(S.s2 - S.vh * 0.3, S.s2 + S.vh * 0.1, mid) * (1 - smooth(S.s3e - S.vh * 0.7, S.s3e - S.vh * 0.2, mid));
+    const zone = smooth(S.s2 - S.vh * 0.3, S.s2 + S.vh * 0.1, mid);
+
+    // 4. « Agir » : quand son titre atteint le haut de l'écran (60 %), la bulle éclate ;
+    //    si l'on remonte assez haut, elle revient (écart pour ne pas clignoter)
+    const ar = agirTitle && agirTitle.getBoundingClientRect();
+    const near = ar && ar.top < S.vh * 1.4;
+    if (ar && !B.popped && ar.top + ar.height / 2 < S.vh * 0.6) {
+      B.popped = true;
+      bubbleEl.classList.remove('is-popping');
+      void bubbleEl.offsetWidth;                 // relance l'animation d'éclatement
+      bubbleEl.classList.add('is-popping');
+    } else if (B.popped && (!ar || ar.top > S.vh * 1.1)) {
+      B.popped = false;
+      bubbleEl.classList.remove('is-popping');
+    }
+    if (B.popped) return;                        // éclatée : elle reste où elle était pendant l'animation
 
     let tx, ty, speed;
     const size = bubbleEl.offsetWidth || 200;
-    if (best) {                    // 1. elle traverse le titre en cours et le dévoile
+    if (near) {                    // 4. elle rejoint le titre « Agir » pour y éclater
+      tx = ar.left + ar.width / 2; ty = Math.max(ar.top + ar.height / 2, S.vh * 0.5); speed = 3.5;
+    } else if (best) {             // 1. elle traverse le titre en cours et le dévoile
       tx = best.x; ty = best.y; speed = 9;
     } else {
       // 2. le bloc le plus proche du milieu de l'écran
