@@ -1,0 +1,420 @@
+/* =========================================================
+   partie-2.css — Suite du chapitre 02 (récifs, niveau de la mer),
+   suite du chapitre 03 (acidité, oxygène), chapitres 04 (zone de minuit)
+   et 05 (le fond : agir)
+   Même style que les chapitres 02–03 (partie-1.css) : on réutilise
+   .intro, .panel, .stat, .pill, .duo, .sketch, .reveal, .motif.
+   Ici : la mise en page des chapitres et les nouveaux éléments.
+   ========================================================= */
+
+.chapter--p2 {
+  --vermillon: #e0573d;
+  position: relative;
+  display: flex; flex-direction: column;
+  gap: 30vh;
+  padding: 24vh max(var(--gutter), calc(var(--rail) + 0.75rem)) 34vh var(--gutter);
+  color: #fff;
+}
+.chapter--agir { gap: 18vh; }   /* dernier chapitre : finit sur la question, puis le fond (voir plus bas) */
+
+/* Suite d'un chapitre (02 ou 03) : même zone, titre plus discret, moins de vide au-dessus */
+.chapter--suite { padding-top: 0; }
+.intro--suite { min-height: 50vh; }
+.intro--suite .intro__title { font-size: clamp(2rem, 0.8rem + 4vw, 4.75rem); }
+
+@media (max-width: 48rem) {
+  .chapter--p2 { gap: 18vh; }
+}
+
+/* Petites notes sous un chiffre (période, date des données) */
+.stat__note {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  color: rgb(255 255 255 / 0.88);
+}
+.stat__claim--small { margin-top: var(--space-l); }
+.stat__num--small { font-size: clamp(3rem, 1.8rem + 4vw, 5rem); }
+
+.kicker--small { margin-bottom: var(--space-s); font-size: 1rem; }
+
+/* =========================================================
+   04 · Le curseur du pH (interaction signature)
+   Le JS règle --erode (0 → 1) : la coquille se « dissout »,
+   son trait se brise en pointillés et pâlit.
+   ========================================================= */
+.ph__play {
+  display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.ph__shell { --erode: 0.33; flex: 0 0 clamp(7rem, 16vw, 10rem); margin: 0; }
+.ph__shell svg {
+  display: block; width: 100%; height: auto; overflow: visible;
+  fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+  opacity: calc(1 - var(--erode) * 0.55);
+  transition: opacity 0.8s ease;
+}
+/* le trait se brise : de plus en plus de trous à mesure que le pH baisse */
+.ph__shell path {
+  stroke-dasharray: calc(100 - var(--erode) * 92) calc(var(--erode) * 92);
+  transition: stroke-dasharray 0.9s var(--ease-out);
+}
+.ph__shell .ph__rib { stroke-width: 0.9; stroke-dasharray: calc(12 - var(--erode) * 10) calc(var(--erode) * 14); }
+
+.ph__control { flex: 1 1 14rem; display: grid; gap: var(--space-s); }
+.ph__label { font-size: var(--fs-small); font-weight: 300; letter-spacing: 0.04em; }
+.ph__range {
+  width: 100%;
+  min-height: var(--tap);                 /* zone tactile ≥ 44 px */
+  margin: 0;
+  accent-color: var(--color-ecume);
+  cursor: pointer;
+}
+.ph__ticks {
+  display: flex; justify-content: space-between;
+  font-size: 1rem; font-weight: 300; line-height: 1.4; letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 0.88);
+}
+.ph__ticks span:nth-child(2) { text-align: center; }
+.ph__ticks span:last-child { text-align: right; }
+.ph__out {
+  margin: 0;
+  min-height: 4.8em;                       /* la carte ne saute pas quand le texte change */
+  font-size: var(--fs-small); font-weight: 300; line-height: 1.6; letter-spacing: 0.03em;
+}
+
+@media (max-width: 48rem) {
+  .ph__play { flex-direction: column; align-items: stretch; }
+  .ph__shell { align-self: center; width: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph__shell svg, .ph__shell path { transition: none; }
+}
+
+/* ---- Deux chiffres côte à côte (oxygène) ---- */
+.twin {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m);
+  margin: var(--space-l) 0 0;
+}
+.twin__item { display: grid; gap: var(--space-xs); align-content: start; }
+.twin__num {
+  font: 100 clamp(2.6rem, 1.6rem + 3vw, 4rem) / 1 var(--font-title);
+  letter-spacing: 0.04em;
+}
+.twin__label {
+  margin: 0;
+  font-size: var(--fs-small); font-weight: 300; line-height: 1.6; letter-spacing: 0.03em;
+}
+
+/* =========================================================
+   05 · Les coraux à gauche de l'écran : ils pâlissent en descendant
+   (le JS règle --bleach de 0 à 1 selon l'avancée dans le chapitre)
+   ========================================================= */
+.reef {
+  --bleach: 0;
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: clamp(6rem, 15vw, 13rem);
+  pointer-events: none;
+}
+.reef__stick {
+  position: sticky; top: calc(100vh - min(60vh, 28rem));
+  height: min(60vh, 28rem);
+}
+.reef__svg {
+  display: block; width: 100%; height: 100%;
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+.reef__c { transition: stroke 0.6s linear; }
+/* couleurs vives → blanc os : on mélange chaque couleur avec l'écume */
+.reef__c--a { stroke: color-mix(in oklab, #e0573d calc(100% - var(--bleach) * 100%), #f1efe8); stroke-width: 7; }
+.reef__c--b { stroke: color-mix(in oklab, #d9849a calc(100% - var(--bleach) * 100%), #f1efe8); stroke-width: 3; }
+.reef__c--c { stroke: color-mix(in oklab, #e3a35f calc(100% - var(--bleach) * 100%), #f1efe8); stroke-width: 4; }
+.reef__c--d { stroke: color-mix(in oklab, #c9685c calc(100% - var(--bleach) * 100%), #f1efe8); stroke-width: 5; }
+.reef__svg { opacity: calc(0.9 - var(--bleach) * 0.25); }
+
+/* le contenu du chapitre laisse la place aux coraux sur grand écran */
+@media (min-width: 64rem) {
+  .chapter--recifs { padding-left: calc(var(--gutter) + clamp(6rem, 15vw, 13rem)); }
+}
+@media (max-width: 48rem) {
+  .reef { width: 5.5rem; opacity: 0.55; }    /* derrière le texte : les cartes de verre gardent la lecture */
+}
+
+/* ---- Montée de la mer : deux barres verticales ---- */
+.rise { margin: var(--space-l) 0 0; }
+.rise__bars {
+  display: flex; align-items: flex-end; gap: var(--space-l);
+  height: 8rem;
+  padding-left: 0.5rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.45);
+}
+.rise__bar {
+  position: relative;
+  width: 3rem;
+  height: calc(var(--v) / 4.4 * 100%);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-bottom: 0;
+  background: rgb(225 228 237 / 0.08);
+  transform-origin: bottom;
+}
+.rise__bar--now { background: var(--color-lagon); border-color: var(--color-ecume); }
+.rise__val {
+  position: absolute; left: 50%; bottom: calc(100% + 0.4rem); translate: -50% 0;
+  font: 200 1.5rem / 1 var(--font-title); letter-spacing: 0.04em;
+}
+.js .rise__bar { transform: scaleY(0); transition: transform 1.6s var(--ease-out) 0.4s; }
+.js .rise__bar--now { transition-delay: 0.9s; }
+.js .is-visible .rise__bar { transform: none; }
+.rise__caption {
+  display: flex; flex-wrap: wrap; gap: 0 var(--space-l);
+  padding: var(--space-xs) 0 0 0.5rem;
+  font-size: 1rem; font-weight: 300; letter-spacing: 0.04em;
+}
+.rise__caption span:nth-child(-n + 2) { width: 3rem; text-align: center; white-space: nowrap; }
+.rise__caption span:nth-child(2) { margin-left: 0; }
+.rise__unit { flex-basis: 100%; margin-top: var(--space-xs); color: rgb(255 255 255 / 0.88); }
+
+/* =========================================================
+   06 · Graphique en barres : ce qui est protégé face à l'objectif
+   L'échelle va de 0 à 30 % (l'objectif remplit toute la ligne).
+   ========================================================= */
+.protect__title {
+  margin: 0;
+  font-size: var(--fs-h3); font-weight: 200;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.protect__list { display: grid; gap: var(--space-m); margin: 0; padding: 0; list-style: none; }
+.protect__row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 16rem) 1fr 4.5rem;
+  align-items: center; gap: var(--space-m);
+}
+.protect__label { font-size: var(--fs-small); font-weight: 300; line-height: 1.5; letter-spacing: 0.03em; }
+.protect__track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.12);
+  overflow: hidden;
+}
+.protect__bar {
+  display: block; height: 100%;
+  width: calc(var(--v) / 30 * 100%);
+  background: var(--color-lagon);
+  border-radius: inherit;
+  transform-origin: left;
+}
+.protect__row--goal .protect__bar {
+  background: repeating-linear-gradient(90deg, var(--color-ecume) 0 6px, transparent 6px 10px);
+}
+.protect__row:not(.protect__row--goal) .protect__val { color: #fff; }
+.protect__val {
+  font: 200 1.5rem / 1 var(--font-title); letter-spacing: 0.04em; text-align: right;
+}
+.js .protect__bar { transform: scaleX(0); transition: transform 1.6s var(--ease-out) calc(0.4s + var(--i) * 0.3s); }
+.js .is-visible .protect__bar { transform: none; }
+
+@media (max-width: 48rem) {
+  .protect__row { grid-template-columns: 1fr 4.5rem; gap: var(--space-xs) var(--space-s); }
+  .protect__label { grid-column: 1 / -1; }
+}
+
+/* la carte de l'avancée réelle : un filet vermillon à gauche */
+.panel--hope { border-left: 2px solid var(--vermillon); }
+
+/* =========================================================
+   07 · Agir : quatre façons d'agir, puis le message dans la bouteille
+   ========================================================= */
+.agir__lede {
+  align-self: center;
+  max-width: 34rem;
+  margin: 0;
+  text-align: center;
+  font-size: 1.125rem; font-weight: 300; line-height: 1.9; letter-spacing: 0.04em;
+  text-shadow: 0 1px 10px rgb(0 12 28 / 0.7);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+  margin: 0; padding: 0; list-style: none;
+}
+.action { width: auto; display: flex; flex-direction: column; gap: var(--space-s); }
+.action .panel__text { flex: 1; }
+.action__level {
+  margin: 0;
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  font-size: 1rem; font-weight: 300; letter-spacing: 0.32em; text-transform: uppercase;
+  color: rgb(255 255 255 / 0.88);
+}
+.action__title {
+  margin: 0;
+  font-size: var(--fs-h3); font-weight: 200; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.action__links { display: grid; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
+
+/* liens explicites, zone tactile ≥ 44 px */
+.link {
+  display: inline-block;
+  padding-block: 0.7rem;                   /* zone tactile ≥ 44 px, la flèche reste collée au texte */
+  line-height: 1.5;
+  font-size: var(--fs-small); font-weight: 400; letter-spacing: 0.03em;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.3s;
+}
+.link::after { content: "↗"; margin-left: 0.4em; text-decoration: none; }
+.link:hover { text-decoration-color: var(--vermillon); }
+
+.action__share, .letter__actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s);
+  margin: 0;
+}
+.action__status { font-size: var(--fs-small); font-weight: 300; letter-spacing: 0.03em; }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+
+/* ---- Le message dans la bouteille ---- */
+.bottle {
+  display: grid;
+  grid-template-columns: clamp(5rem, 10vw, 7.5rem) 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.bottle__art { margin: 0; align-self: center; }
+.bottle__art svg {
+  display: block; width: 100%; height: auto;
+  fill: none; stroke: rgb(255 255 255 / 0.6); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
+}
+.bottle__art .bottle__paper { stroke: var(--vermillon); }
+.bottle__art .dash { stroke-dasharray: 2 5; stroke: rgb(255 255 255 / 0.45); }
+.js .bottle__art svg { transition: rotate 1.2s var(--ease-out); rotate: -8deg; }
+.js .bottle.is-visible .bottle__art svg { rotate: 4deg; }
+
+.bottle__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+.bottle__choices { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-2xs); }
+.bottle__legend {
+  margin-bottom: var(--space-s); padding: 0;
+  font-size: 1rem; font-weight: 300; line-height: 1.6; letter-spacing: 0.24em; text-transform: uppercase;
+}
+.check {
+  display: flex; align-items: center; gap: var(--space-s);
+  min-height: var(--tap);
+  font-size: var(--fs-small); font-weight: 300; letter-spacing: 0.03em;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 1.25rem; height: 1.25rem; margin: 0;
+  accent-color: var(--vermillon);
+  cursor: pointer;
+}
+
+.letter { width: auto; display: grid; gap: var(--space-m); }
+.letter__title {
+  margin: 0;
+  font-size: 1rem; font-weight: 300; letter-spacing: 0.32em; text-transform: uppercase;
+}
+.letter__text {
+  margin: 0;
+  min-height: 12em;
+  white-space: pre-line;                    /* les retours à la ligne du message */
+  font-size: var(--fs-small); font-weight: 300; line-height: 1.9; letter-spacing: 0.03em;
+}
+/* le petit curseur d'écriture pendant que le message s'écrit */
+.letter__text.is-typing::after {
+  content: ""; display: inline-block;
+  width: 1px; height: 1.1em; margin-left: 2px; vertical-align: -0.15em;
+  background: #fff;
+}
+
+@media (max-width: 48rem) {
+  .bottle { grid-template-columns: 1fr; }
+  .bottle__art { width: 4.5rem; justify-self: center; }
+}
+
+/* ---- La dernière phrase ---- */
+.agir__end {
+  align-self: center;
+  margin: 0;
+  text-align: center;
+  font: 100 clamp(1.75rem, 1rem + 2.6vw, 3rem) / 1.3 var(--font-title);
+  letter-spacing: 0.12em;
+}
+.agir__end-soft {
+  display: flex; justify-content: center; align-items: center; gap: var(--space-s);
+  margin-top: var(--space-m);
+  font-size: 1rem; font-weight: 300; letter-spacing: 0.42em; text-transform: uppercase;
+}
+.agir__end-soft::before {
+  content: ""; flex: none;
+  width: 0.5rem; height: 0.5rem;
+  background: var(--vermillon);
+}
+
+/* =========================================================
+   Les déchets qui coulent (chapitre 04 → fond du chapitre 05)
+   Couche fixe derrière le texte ; js/partie-2.js les fait descendre
+   au défilement et les pose sur le fond (.seabed).
+   ========================================================= */
+.trash-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.trash-sprite path { vector-effect: non-scaling-stroke; }
+.trash-sprite .dash { stroke-dasharray: 2 5; }
+
+.trash {
+  position: fixed; inset: 0; z-index: 2;   /* au-dessus du décor 3D, sous le texte (main : 4) */
+  pointer-events: none;
+  overflow: hidden;
+  color: rgb(255 255 255 / 0.6);
+}
+.trash[hidden] { display: none; }
+.trash__item,
+.seabed__trash {
+  position: absolute; left: 0; top: 0;
+  overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: 1.3;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.trash__item { will-change: transform; }
+.trash__item--bouteille, .seabed__trash--bouteille { width: clamp(1.9rem, 3.2vw, 3rem); aspect-ratio: 40 / 100; }
+.trash__item--sac,       .seabed__trash--sac       { width: clamp(3.6rem, 7vw, 6rem);    aspect-ratio: 1; }
+.trash__item--film,      .seabed__trash--film      { width: clamp(4rem, 8vw, 7rem);  aspect-ratio: 110 / 50; }
+
+/* ---- Le fond ---- */
+.chapter--agir {
+  --seabed-h: clamp(11rem, 24vh, 16rem);
+  padding-bottom: calc(var(--seabed-h) + 8vh);
+}
+.seabed {
+  --floor: calc(1.5rem + 28px);            /* hauteur de la ligne du sol depuis le bas */
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: var(--seabed-h);
+  color: rgb(255 255 255 / 0.55);
+  pointer-events: none;
+}
+.seabed svg {
+  position: absolute;
+  overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: 1.3;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.seabed__floor { left: 0; bottom: 1.5rem; width: 100%; height: 60px; }
+.seabed__floor path { vector-effect: non-scaling-stroke; }
+.seabed__plant { bottom: calc(var(--floor) - 6px); }
+.seabed__plant--a { left: 6%;  width: clamp(7rem, 15vw, 12rem); aspect-ratio: 160 / 220; }
+.seabed__plant--b { left: 60%; width: clamp(5.5rem, 12vw, 10rem); aspect-ratio: 130 / 220; }
+.seabed__plant--c { left: 84%; width: clamp(3rem, 6vw, 5.5rem); aspect-ratio: 80 / 120; }
+
+/* Version immobile (mouvement réduit ou sans JS) : les déchets sont déjà posés */
+.seabed__trash { top: auto; bottom: calc(var(--floor) - 8px); }
+.seabed__trash--bouteille { left: 18%; transform: rotate(-62deg); transform-origin: 50% 100%; }
+.seabed__trash--sac       { left: 66%; }
+.seabed__trash--film      { left: 40%; }
+.has-trash .seabed__trash { display: none; }   /* les déchets qui tombent prennent le relais */

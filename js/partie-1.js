@@ -2,8 +2,8 @@
    partie-1.js — Chapitres 01 à 03
    Le hero est une vidéo (HTML) : en descendant, elle zoome et s'assombrit
    (variable CSS --dive), on plonge. Ensuite le décor est en plans :
-     1. #ocean   (WebGL fait main) : eau profonde, photo de la grotte
-                 (parallaxe), particules, ondulations du curseur
+     1. #ocean   (WebGL fait main) : dégradé de profondeur (palette Figma,
+                 accroché aux chapitres), particules, ondulations du curseur
      2. #scene3d (Three.js)        : vraies bulles et vrais poissons en 3D,
                  avec perspective (parallaxe naturelle) et brume
      3. contenu  (DOM)             : titres et textes
@@ -207,8 +207,8 @@
 
   /* =========================================================
      3. L'eau en WebGL (shader écrit à la main)
-     Pas de lumière ajoutée : seulement l'eau profonde (bleu nuit),
-     la photo de la grotte en décor (chapitre 02, en parallaxe),
+     Pas de lumière ajoutée : seulement le dégradé de profondeur
+     écume → brume → lagon → abysse → nuit (palette Figma),
      des particules en suspension et les ondulations du curseur.
      ========================================================= */
   const VERT = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }';
@@ -227,9 +227,6 @@ uniform float uPar;        // défilement lissé (plans lointains)
 uniform float uTime;
 uniform float uVel;        // vitesse de défilement (px/s)
 uniform vec4  uStops;      // début ch.2, début ch.3, fin ch.3, fin du document
-uniform vec4  uCaveRect;   // photo de la grotte (x, y, largeur, hauteur dans le document)
-uniform sampler2D uCave;
-uniform float uCaveReady;
 uniform sampler2D uRip;
 uniform vec2  uRipSize;
 uniform vec2  uRipOff;
@@ -260,37 +257,34 @@ void main(){
   float hD = texture2D(uRip, ruv + vec2(0.0, uRipTexel.y)).r;
   vec2 grad = vec2(hR - hL, hD - hU);
 
-  vec2 doc = p + grad * 70.0 + vec2(0.0, uScroll);
+  vec2 doc = p + grad * 30.0 + vec2(0.0, uScroll);
   float y = doc.y;
   float sy = clamp(p.y / vh, 0.0, 1.0);
 
-  // ---- eau profonde : bleu nuit, de plus en plus sombre en descendant
-  float deeper = smoothstep(uStops.y, uStops.w, y);
-  vec3 top  = mix(vec3(0.03, 0.085, 0.14), vec3(0.018, 0.05, 0.09), deeper);
-  vec3 dark = mix(vec3(0.006, 0.018, 0.04), vec3(0.003, 0.008, 0.02), deeper);
-  vec3 col = mix(top, dark, smoothstep(0.0, 1.0, sy));
-
-  // ---- chapitre 02 : la photo de la grotte, telle quelle, bords fondus dans l'eau
-  vec4 cr = uCaveRect;
-  vec2 cu = (doc - cr.xy) / cr.zw;
-  if (uCaveReady > 0.5 && cu.y > -0.02 && cu.y < 1.02) {
-    vec3 cave = texture2D(uCave, clamp(cu, 0.001, 0.999)).rgb;
-    cave *= mix(1.0, 0.8, smoothstep(uStops.y, uStops.z, y));        // un peu plus sombre en descendant (ch. 03)
-    float m = smoothstep(0.0, 0.16, cu.x) * smoothstep(1.0, 0.84, cu.x)
-            * smoothstep(0.0, 0.14, cu.y) * smoothstep(1.0, 0.82, cu.y);
-    m *= smoothstep(uStops.x - vh * 0.45, uStops.x + vh * 0.1, y);   // apparaît après la plongée
-    col = mix(col, cave, m);
-  }
+  // ---- dégradé de profondeur (palette Figma), accroché aux chapitres :
+  // écume (surface, fin du hero) → brume → lagon (ch. 02) → abysse (ch. 03) → nuit (suite).
+  // Chaque couleur se fond dans la suivante : aucune coupure entre les chapitres.
+  vec3 cEcume  = vec3(0.882, 0.894, 0.929);   // #E1E4ED
+  vec3 cBrume  = vec3(0.498, 0.584, 0.675);   // #7F95AC
+  vec3 cLagon  = vec3(0.302, 0.486, 0.518);   // #4D7C84
+  vec3 cAbysse = vec3(0.118, 0.302, 0.341);   // #1E4D57
+  vec3 cNuit   = vec3(0.141, 0.216, 0.298);   // #24374C
+  vec3 col = cEcume;
+  col = mix(col, cBrume,  smoothstep(uStops.x - vh * 1.0,  uStops.x - vh * 0.45, y));
+  col = mix(col, cLagon,  smoothstep(uStops.x - vh * 0.45, uStops.x + vh * 0.05, y));
+  col = mix(col, cAbysse, smoothstep(uStops.y - vh * 0.7,  uStops.y + vh * 0.3,  y));
+  col = mix(col, cNuit,   smoothstep(uStops.z - vh * 0.7,  uStops.z + vh * 0.3,  y));
+  col *= 1.0 - 0.06 * sy;                      // à peine plus sombre vers le bas de l'écran
 
   // ---- particules : 2 plans de profondeur (parallaxe), très discrètes
   col += vec3(0.6, 0.75, 0.9) * (motes(p, 0.35, 34.0, 0.05, t) * 0.07 + motes(p, 1.25, 90.0, 0.045, t) * 0.12);
 
   // ---- relief des ondulations du curseur
-  col += (-grad.x * 0.8 - grad.y * 1.0) * 0.9;
+  col += (-grad.x * 0.8 - grad.y * 1.0) * 0.3;          // discret : un léger reflet, pas un relief marqué
 
-  // vignette + grain de pellicule
+  // vignette légère + grain de pellicule
   vec2 q = p / uView - 0.5;
-  col *= 1.0 - 0.5 * dot(q, q);
+  col *= 1.0 - 0.3 * dot(q, q);
   col += (hash(p + fract(t * 7.0) * 61.0) - 0.5) * 0.025;
 
   gl_FragColor = vec4(col, 1.0);
@@ -328,7 +322,7 @@ void main(){
 
     const U = {};
     ['uView', 'uCanvasH', 'uDpr', 'uScroll', 'uPar', 'uTime', 'uVel', 'uStops',
-     'uCaveRect', 'uCave', 'uCaveReady', 'uRip', 'uRipSize', 'uRipOff', 'uRipTexel']
+     'uRip', 'uRipSize', 'uRipOff', 'uRipTexel']
       .forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
 
     const makeTex = (unit) => {
@@ -342,28 +336,14 @@ void main(){
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([10, 20, 35]));
       return tex;
     };
-    const texCave = makeTex(0);
-    const texRip = makeTex(1);
-    gl.uniform1i(U.uCave, 0);
-    gl.uniform1i(U.uRip, 1);
+    const texRip = makeTex(0);
+    gl.uniform1i(U.uRip, 0);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
 
-    let caveReady = 0;
     let ripW = 0, ripH = 0;
     let dpr = 1;
 
     return {
-      // En file:// le navigateur refuse les images dans WebGL => ouvrir via un serveur local (Live Server)
-      setCave(img) {
-        try {
-          gl.activeTexture(gl.TEXTURE0);
-          gl.bindTexture(gl.TEXTURE_2D, texCave);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-          caveReady = 1;
-        } catch (e) {
-          console.warn('Image refusée par WebGL (ouvrir le site via un serveur local).', e);
-        }
-      },
       resize() {
         dpr = Math.min(devicePixelRatio || 1, S.vw * S.vh > 2.2e6 ? 1 : 1.5);
         canvas.width = Math.round(S.vw * dpr);
@@ -371,7 +351,7 @@ void main(){
         gl.viewport(0, 0, canvas.width, canvas.height);
       },
       render() {
-        gl.activeTexture(gl.TEXTURE1);
+        gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, texRip);
         if (Ripple.w !== ripW || Ripple.h !== ripH) {
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, Ripple.w, Ripple.h, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, Ripple.bytes);
@@ -379,7 +359,6 @@ void main(){
         } else {
           gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ripW, ripH, gl.LUMINANCE, gl.UNSIGNED_BYTE, Ripple.bytes);
         }
-        const cr = caveRect();
         gl.uniform2f(U.uView, S.vw, S.vh);
         gl.uniform1f(U.uCanvasH, canvas.height);
         gl.uniform1f(U.uDpr, dpr);
@@ -388,29 +367,12 @@ void main(){
         gl.uniform1f(U.uTime, S.t);
         gl.uniform1f(U.uVel, S.vel);
         gl.uniform4f(U.uStops, S.s2, S.s3, S.s3e, S.end);
-        gl.uniform4f(U.uCaveRect, cr[0], cr[1], cr[2], cr[3]);
-        gl.uniform1f(U.uCaveReady, caveReady);
         gl.uniform2f(U.uRipSize, Ripple.w * CELL, Ripple.h * CELL);
         gl.uniform2f(U.uRipOff, CELL, CELL + Ripple.acc);
         gl.uniform2f(U.uRipTexel, 1 / Ripple.w, 1 / Ripple.h);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
     };
-  }
-
-  // Photo de la grotte : arrière-plan des chapitres 02 ET 03. Elle est loin, donc elle
-  // défile beaucoup plus lentement que le texte : son haut (la surface) au début du 02,
-  // son bas (les rochers) à la fin du 03.
-  const caveImg = new Image();
-  function caveRect() {
-    const iw = caveImg.naturalWidth || 672, ih = caveImg.naturalHeight || 1143;
-    const h = Math.max(S.vh * 1.9, (S.vw * 0.66) * ih / iw);
-    const w = h * iw / ih;
-    const start = S.s2 - S.vh * 0.5;                       // la grotte commence à apparaître
-    const range = Math.max(S.vh, S.s3e - S.vh - start);    // … jusqu’à la fin du chapitre 03
-    const k = (h - S.vh * 0.92) / range;                   // vitesse de défilement de la grotte
-    const top = -S.vh * 0.08 - clamp(S.vs - start, -S.vh, range + S.vh) * k;
-    return [(S.vw - w) * 0.5, S.scroll + top, w, h];
   }
 
   /* =========================================================
@@ -441,7 +403,7 @@ void main(){
     const FOV = 40, CAM_Z = 10;
     const TAN = Math.tan((FOV / 2) * Math.PI / 180);
     const scene = new THREE.Scene();
-    const FOG = new THREE.Color(0x05111f);
+    const FOG = new THREE.Color(0x1e4d57);       // abysse : les poissons (ch. 03) se fondent dans le dégradé
     scene.fog = new THREE.FogExp2(FOG, 0.05);
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 150);
     camera.position.z = CAM_Z;
@@ -520,15 +482,16 @@ void main(){
       return geo;
     }
 
-    // des bancs indépendants du défilement : chacun arrive d'un côté au hasard,
-    // à une hauteur et une profondeur au hasard, traverse l'écran puis repart plus tard
+    // des bancs indépendants du défilement : chacun suit le même trajet (PATH, plus bas),
+    // à une profondeur au hasard, puis repart du début un peu plus tard
     // (z < 0 = plus loin que le texte ; zMin/zMax = plage de profondeur du banc)
+    // Peu de poissons, en petits bancs lâches : spread = [le long du trajet, de part et d'autre, profondeur]
     const SCHOOLS = [
-      { zMin: -4, zMax: -1, n: 8, size: 0.24, spread: [2, 0.7, 1] },
-      { zMin: -9, zMax: -4, n: 14, size: 0.25, spread: [3.2, 1, 1.6] },
-      { zMin: -14, zMax: -8, n: 24, size: 0.27, spread: [5, 1.5, 2.2] },
-      { zMin: -22, zMax: -14, n: 34, size: 0.3, spread: [7.5, 2.2, 3] },
-      { zMin: -30, zMax: -20, n: 40, size: 0.32, spread: [10, 2.8, 4] },
+      { zMin: -4, zMax: -1, n: 3, size: 0.24, spread: [2.6, 0.9, 1] },
+      { zMin: -9, zMax: -4, n: 4, size: 0.25, spread: [4, 1.3, 1.4] },
+      { zMin: -14, zMax: -8, n: 5, size: 0.27, spread: [5.8, 1.9, 2] },
+      { zMin: -22, zMax: -14, n: 6, size: 0.3, spread: [8.5, 2.7, 2.8] },
+      { zMin: -30, zMax: -20, n: 6, size: 0.32, spread: [11, 3.4, 3.5] },
     ];
     const fishCount = SCHOOLS.reduce((n, s) => n + s.n, 0);
     const fishGeo = fishGeometry();
@@ -539,9 +502,9 @@ void main(){
     for (const s of SCHOOLS) {
       for (let i = 0; i < s.n; i++, idx++) {
         phase[idx] = rnd() * 6.28;
-        speed[idx] = 7 + rnd() * 3;
+        speed[idx] = 9 + rnd() * 3;                       // battement de queue un peu plus vif (nage plus rapide)
         fishes.push({
-          s, ox: (rnd() - 0.5) * 2, oy: (rnd() + rnd() - 1), oz: (rnd() - 0.5) * 2,
+          s, ox: (rnd() - 0.5) * 2, oy: (rnd() - 0.5) * 2, oz: (rnd() - 0.5) * 2,   // répartis au hasard, sans se serrer au centre
           scale: s.size * (0.8 + rnd() * 0.4), ph: rnd() * 6.28,
         });
       }
@@ -617,16 +580,39 @@ void main(){
       return b;
     }
 
-    // un banc repart d'un bord : côté, hauteur, profondeur, vitesse et pente au hasard
+    // Le trajet des bancs (croquis de l'étudiant·e) : ils arrivent en bas à gauche,
+    // filent vers la droite en bas de l'écran, puis tournent et remontent à droite.
+    // Coordonnées « écran » : x de -1 (gauche) à 1 (droite), y de -1 (bas) à 1 (haut) ;
+    // les points hors de [-1, 1] sont hors écran (entrée et sortie).
+    const PATH = new THREE.CatmullRomCurve3([
+      [-1.15, -0.70], [-0.70, -0.64], [-0.30, -0.56], [0.10, -0.57], [0.40, -0.50],
+      [0.58, -0.36], [0.70, -0.16], [0.77, 0.18], [0.78, 0.60], [0.80, 1.40],
+    ].map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal');
+    const pathPt = new THREE.Vector3(), pathTan = new THREE.Vector3();
+    // longueur du trajet en unités 3D, à la profondeur du banc (l'écran y est plus grand)
+    function pathLength(hw, hh) {
+      let len = 0, px = 0, py = 0;
+      for (let i = 0; i <= 40; i++) {
+        PATH.getPointAt(i / 40, pathPt);
+        const x = pathPt.x * hw, y = pathPt.y * hh;
+        if (i) len += Math.hypot(x - px, y - py);
+        px = x; py = y;
+      }
+      return len;
+    }
+
+    // un banc repart du début du trajet : profondeur, vitesse et petit décalage au hasard
     function spawnSchool(s, first) {
       s.z = s.zMin + rnd() * (s.zMax - s.zMin);
-      const hh = halfH(s.z);
-      s.dir = rnd() < 0.5 ? 1 : -1;
-      s.speed = (0.08 + rnd() * 0.1) * hh;                  // traversée en 15 à 35 s environ
-      s.vy = (rnd() * 2 - 1) * s.speed * 0.3;               // monte ou descend un peu
-      s.yOff = (rnd() * 2 - 1) * hh * 0.6;                  // hauteur par rapport au centre de l'écran
-      s.x = -s.dir * (hh * camera.aspect + s.spread[0] + 1);
-      s.wait = first ? rnd() * 5 : 2 + rnd() * 9;           // pause avant d'entrer
+      const hh = halfH(s.z), hw = hh * camera.aspect;
+      s.len = pathLength(hw, hh);
+      s.speed = (0.18 + rnd() * 0.14) * hh;                 // le trajet prend 15 à 25 s environ
+      s.lag = s.spread[0] / s.len;                          // longueur du banc, en part du trajet
+      s.side = (rnd() * 2 - 1) * hh * 0.08;                 // chaque banc passe un peu à côté de la ligne
+      s.u = -s.lag;                                         // tout le banc part de hors écran (en bas à gauche)
+      // arrivée au chapitre 03 : les bancs entrent tout de suite, l'un après l'autre ;
+      // ensuite, courte pause avant chaque nouveau passage
+      s.wait = first ? rnd() * 2.5 : 1 + rnd() * 3;
     }
 
     const dummy = new THREE.Object3D();
@@ -671,30 +657,41 @@ void main(){
           bubMesh.instanceMatrix.needsUpdate = true;
         }
 
-        // ---- poissons : pendant le chapitre 03, des bancs nagent librement,
+        // ---- poissons : pendant le chapitre 03, les bancs suivent le trajet (PATH),
         //      sans lien avec le défilement (en pause : dt = 0, ils s'arrêtent)
-        const fishZone = S.vs + S.vh > S.s3 && S.vs < S.s3e;
-        if (fishZone && !fishMesh.visible) SCHOOLS.forEach((s) => spawnSchool(s, true));
-        fishMesh.visible = fishZone;
+        // Ils entrent quand le chapitre 03 apparaît, puis restent : on peut remonter ou
+        // changer de chapitre, les bancs continuent leur trajet sans disparaître.
+        if (!fishMesh.visible && S.vs + S.vh > S.s3) {
+          SCHOOLS.forEach((s) => spawnSchool(s, true));
+          fishMesh.visible = true;
+        }
         if (fishMesh.visible) {
           for (const s of SCHOOLS) {
-            const hh = halfH(s.z), hw = hh * camera.aspect;
             if (s.wait > 0) { s.wait -= dt; continue; }
-            s.x += s.dir * s.speed * dt;
-            s.yOff += s.vy * dt;
-            if (Math.abs(s.yOff) > hh * 0.75) s.vy = -Math.sign(s.yOff) * Math.abs(s.vy);   // reste dans l'écran
-            if (s.x * s.dir > hw + s.spread[0] + 1) spawnSchool(s, false);                  // sorti de l'autre côté
+            s.u += s.speed * dt / s.len;
+            if (s.u - s.lag > 1) spawnSchool(s, false);        // tout le banc est sorti par le haut
           }
-          const tilt = (s) => Math.atan2(s.vy, s.speed);
+          const hide = (i) => { dummy.scale.setScalar(0); dummy.updateMatrix(); fishMesh.setMatrixAt(i, dummy.matrix); };
           fishes.forEach((f, i) => {
             const s = f.s;
-            if (s.wait > 0) { dummy.scale.setScalar(0); dummy.updateMatrix(); fishMesh.setMatrixAt(i, dummy.matrix); return; }
-            const x = s.x + f.ox * s.spread[0] + Math.sin(anim * 0.5 + f.ph) * 0.15;
-            const y = camY + s.yOff + f.oy * s.spread[1] + Math.sin(anim * 0.8 + f.ph * 1.3) * 0.1;
+            if (s.wait > 0) { hide(i); return; }
+            // place du poisson dans le banc : un peu devant ou derrière (le long du trajet)…
+            const u = s.u - f.ox * s.lag;
+            if (u < 0 || u > 1) { hide(i); return; }
+            const hh = halfH(s.z), hw = hh * camera.aspect;
+            PATH.getPointAt(u, pathPt);
+            PATH.getTangentAt(u, pathTan);
+            const tx = pathTan.x * hw, ty = pathTan.y * hh, tl = Math.hypot(tx, ty) || 1;
+            // …et un peu au-dessus ou au-dessous (perpendiculaire au trajet)
+            const side = s.side + f.oy * s.spread[1];
+            const x = pathPt.x * hw - (ty / tl) * side + Math.sin(anim * 0.5 + f.ph) * 0.15;
+            const y = camY + pathPt.y * hh + (tx / tl) * side + Math.sin(anim * 0.8 + f.ph * 1.3) * 0.1;
             const z = s.z + f.oz * s.spread[2];
             dummy.position.set(x, y, z);
-            dummy.rotation.set(0, (s.dir > 0 ? 0 : Math.PI) + Math.sin(anim * 0.7 + f.ph) * 0.15,
-              tilt(s) + Math.sin(anim * 0.9 + f.ph) * 0.06);
+            // le poisson regarde vers la droite et suit la pente du trajet :
+            // presque à plat en bas de l'écran, tête en haut dans la remontée
+            dummy.rotation.set(0, Math.sin(anim * 0.7 + f.ph) * 0.15,
+              Math.atan2(ty, tx) + Math.sin(anim * 0.9 + f.ph) * 0.06);
             dummy.scale.setScalar(f.scale);
             dummy.updateMatrix();
             fishMesh.setMatrixAt(i, dummy.matrix);
@@ -715,8 +712,6 @@ void main(){
   const ocean = createOcean(document.getElementById('ocean'));
   if (ocean) {
     root.classList.add('has-gl');
-    caveImg.addEventListener('load', () => ocean.setCave(caveImg), { once: true });
-    caveImg.src = 'assets/grotte.jpg';
   }
 
   let lastW = 0, lastH = 0, dirty = true;

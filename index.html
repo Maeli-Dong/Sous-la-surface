@@ -14,16 +14,43 @@
   <link rel="preload" as="image" href="assets/accueil-vague-poster.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/partie-1.css">
-  <!-- <link rel="stylesheet" href="css/partie-2.css"> (chapitres du/de la binôme) -->
+  <link rel="stylesheet" href="css/partie-2.css">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <!-- Décor, purement décoratif :
-       #ocean (WebGL : eau profonde, photo de la grotte, ondulations du curseur)
+       #ocean (WebGL : dégradé de profondeur, ondulations du curseur)
+       #aurora (WebGL : voile de lumière qui ondule sur le dégradé, js/aurora-flow.js)
        #scene3d (Three.js : bulles et poissons en 3D, avec perspective et brume) -->
   <canvas id="ocean" aria-hidden="true"></canvas>
+  <canvas id="aurora" aria-hidden="true"></canvas>
   <canvas id="scene3d" aria-hidden="true"></canvas>
+
+  <!-- Partie 2 · déchets qui coulent du chapitre 04 jusqu'au fond (chapitre 05).
+       Décoratif : dessins au trait, js/partie-2.js les fait descendre au défilement. -->
+  <svg class="trash-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="dechet-bouteille" viewBox="0 0 40 100">
+      <path d="M15 3H25V11H15Z"/>
+      <path d="M16 11V21Q8 27 8 37V91Q8 97 14 97H26Q32 97 32 91V37Q32 27 24 21V11"/>
+      <path class="dash" d="M9 52H31M9 64H31"/>
+    </symbol>
+    <symbol id="dechet-sac" viewBox="0 0 100 100">
+      <path d="M30 18Q18 13 17 26Q18 35 28 34L26 60Q26 86 52 88Q80 86 78 58L72 34Q84 31 82 20Q78 10 68 16Q62 30 48 30Q36 30 30 18Z"/>
+      <path d="M25 22Q23 28 29 29M44 48Q49 64 44 78"/>
+    </symbol>
+    <symbol id="dechet-film" viewBox="0 0 110 50">
+      <path d="M4 40Q20 30 36 34Q56 40 70 22Q84 10 104 14L106 26Q88 22 76 34Q60 50 40 46Q22 42 8 48Z"/>
+    </symbol>
+  </svg>
+  <div class="trash" aria-hidden="true" hidden>
+    <svg class="trash__item trash__item--bouteille" data-x="0.14" data-delay="0" data-rest="-62" focusable="false"><use href="#dechet-bouteille"/></svg>
+    <svg class="trash__item trash__item--sac" data-x="0.36" data-delay="0.1" data-rest="-8" focusable="false"><use href="#dechet-sac"/></svg>
+    <svg class="trash__item trash__item--film" data-x="0.55" data-delay="0.22" data-rest="4" focusable="false"><use href="#dechet-film"/></svg>
+    <svg class="trash__item trash__item--bouteille" data-x="0.72" data-delay="0.34" data-rest="58" focusable="false"><use href="#dechet-bouteille"/></svg>
+    <svg class="trash__item trash__item--sac" data-x="0.86" data-delay="0.46" data-rest="12" focusable="false"><use href="#dechet-sac"/></svg>
+    <svg class="trash__item trash__item--film" data-x="0.25" data-delay="0.55" data-rest="-6" focusable="false"><use href="#dechet-film"/></svg>
+  </div>
   <!-- La grande bulle : à partir du chapitre 02, elle passe devant les textes et les fait apparaître -->
   <div class="bubble" aria-hidden="true"></div>
   <!-- Fioriture : une jauge de profondeur, fine, à gauche (un repère se déplace en descendant) -->
@@ -36,10 +63,11 @@
     <!-- Fil de progression : une ligne verticale, un point par chapitre -->
     <nav class="chapters" aria-label="Chapitres du récit">
       <ol>
-        <li><a href="#chapitre-1" aria-current="true"><span class="chapters__label">01 · La question</span></a></li>
-        <li><a href="#chapitre-2"><span class="chapters__label">02 · La chaleur</span></a></li>
-        <li><a href="#chapitre-3"><span class="chapters__label">03 · Le CO₂</span></a></li>
-        <!-- Chapitres suivants à ajouter par le/la binôme -->
+        <li><a href="#chapitre-1" aria-current="true"><span class="chapters__label">01 · Surface</span></a></li>
+        <li><a href="#chapitre-2"><span class="chapters__label">02 · Zone éclairée</span></a></li>
+        <li><a href="#chapitre-3"><span class="chapters__label">03 · Zone crépusculaire</span></a></li>
+        <li><a href="#chapitre-4"><span class="chapters__label">04 · Zone de minuit</span></a></li>
+        <li><a href="#chapitre-5"><span class="chapters__label">05 · Le fond&nbsp;: agir</span></a></li>
       </ol>
     </nav>
   </header>
@@ -48,7 +76,7 @@
 
     <!-- ===================== CHAPITRE 01 · HERO ===================== -->
     <!-- La scène reste collée à l'écran pendant qu'on descend : la vidéo remonte
-         doucement et l'eau sombre monte (on descend sous la surface), puis la grotte apparaît. -->
+         doucement et l'eau claire monte (on passe sous la surface), puis le dégradé de profondeur prend le relais. -->
     <section id="chapitre-1" class="chapter hero" aria-labelledby="titre-1">
       <div class="hero__stage">
         <div class="hero__media" aria-hidden="true">
@@ -138,6 +166,64 @@
       </div>
     </section>
 
+    <!-- ===================== CHAPITRE 02 (suite) · RÉCIFS ET NIVEAU DE LA MER — partie 2 ===================== -->
+    <section class="chapter chapter--p2 chapter--suite chapter--recifs" aria-labelledby="titre-recifs">
+      <!-- Les coraux, à gauche de l'écran, perdent leurs couleurs à mesure qu'on descend (js/partie-2.js règle --bleach) -->
+      <div class="reef" aria-hidden="true">
+        <div class="reef__stick">
+          <svg class="reef__svg" viewBox="0 0 180 320" focusable="false">
+            <g class="reef__c reef__c--a">
+              <path d="M44 320V250M44 270Q20 250 24 222M44 262Q66 240 62 208M24 222Q12 206 16 188M24 222Q34 204 38 194M62 208Q52 190 56 176M62 208Q76 192 80 180"/>
+            </g>
+            <g class="reef__c reef__c--b">
+              <path d="M128 320V282M128 282L96 222M128 282L110 212M128 282L130 206M128 282L150 214M128 282L166 230M96 222Q130 192 166 230"/>
+            </g>
+            <g class="reef__c reef__c--c">
+              <path d="M70 320Q70 284 96 284Q122 284 122 320"/>
+              <path d="M80 312Q86 296 96 300Q106 296 112 312M88 318Q96 306 104 318"/>
+            </g>
+            <g class="reef__c reef__c--d">
+              <path d="M10 320V296M10 300Q2 290 6 280M10 298Q18 290 16 282"/>
+              <path d="M162 320V300M162 304Q154 294 158 286M162 302Q172 292 170 284"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <header class="intro intro--suite reveal">
+        <h3 id="titre-recifs" class="intro__title">
+          <span class="intro__line">Les récifs</span>
+          <span class="intro__line intro__line--soft">perdent leurs couleurs</span>
+        </h3>
+        <svg class="motif" viewBox="0 0 132 36" aria-hidden="true" focusable="false">
+          <path d="M2 36a20 20 0 0 1 40 0M9 36a13 13 0 0 1 26 0M16 36a6 6 0 0 1 12 0M46 36a20 20 0 0 1 40 0M53 36a13 13 0 0 1 26 0M60 36a6 6 0 0 1 12 0M90 36a20 20 0 0 1 40 0M97 36a13 13 0 0 1 26 0M104 36a6 6 0 0 1 12 0"/>
+        </svg>
+      </header>
+
+      <div class="panel panel--right reveal">
+        <p class="panel__text">La chaleur frappe d'abord les coraux. Quand l'eau reste trop chaude, le corail rejette les algues qui le nourrissent et lui donnent ses couleurs. Il blanchit. Si la chaleur dure, il meurt, et avec lui l'abri d'une grande partie de la vie marine.</p>
+      </div>
+
+      <div class="panel stat reveal">
+        <p class="stat__claim">
+          <span class="stat__num">84,4&nbsp;%</span>
+          <span class="stat__label">de la surface des récifs coralliens <span class="pill">a subi un stress thermique</span> <span class="pill">capable de les blanchir</span></span>
+        </p>
+        <p class="stat__note">Entre janvier 2023 et septembre 2025&nbsp;: le 4<sup>e</sup> épisode mondial de blanchissement des coraux.</p>
+      </div>
+
+      <div class="panel panel--right reveal">
+        <p class="panel__text">La chaleur fait aussi monter la mer&nbsp;: l'eau se dilate et les glaces fondent. Le rythme a plus que doublé en trente ans.</p>
+        <figure class="rise">
+          <div class="rise__bars" role="img" aria-label="Montée du niveau de la mer : 2,0 millimètres par an en 1993, 4,4 millimètres par an aujourd'hui.">
+            <span class="rise__bar" style="--v: 2.0"><span class="rise__val">2,0</span></span>
+            <span class="rise__bar rise__bar--now" style="--v: 4.4"><span class="rise__val">4,4</span></span>
+          </div>
+          <figcaption class="rise__caption"><span>1993</span><span>aujourd'hui</span><span class="rise__unit">millimètres par an</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ===================== CHAPITRE 03 · CO2 ===================== -->
     <section id="chapitre-3" class="chapter chapter--co2" aria-labelledby="titre-3">
       <header class="intro" data-bubble>
@@ -207,13 +293,265 @@
       </div>
     </section>
 
-    <!-- ===================== CHAPITRES 04+ · BINÔME ===================== -->
-    <!-- Les sections suivantes (acidité, vie marine, aires protégées, Agir) vont ici. -->
+    <!-- ===================== PARTIE 2 ===================== -->
+    <!-- Mêmes briques que les chapitres 02–03 (.intro, .panel, .stat, .duo, .sketch, .reveal).
+         Les sections .chapter--suite (sans id) prolongent les chapitres 02 et 03 : le point
+         de navigation du chapitre reste allumé. Styles : css/partie-2.css · js/partie-2.js -->
+
+    <!-- ===================== CHAPITRE 03 (suite) · ACIDITÉ ET OXYGÈNE — partie 2 ===================== -->
+    <section class="chapter chapter--p2 chapter--suite chapter--acide" aria-labelledby="titre-acide">
+      <header class="intro intro--suite reveal">
+        <h3 id="titre-acide" class="intro__title">
+          <span class="intro__line">Une eau acide</span>
+          <span class="intro__line intro__line--soft">qui manque d'air</span>
+        </h3>
+        <svg class="motif" viewBox="0 0 132 36" aria-hidden="true" focusable="false">
+          <path d="M2 36a20 20 0 0 1 40 0M9 36a13 13 0 0 1 26 0M16 36a6 6 0 0 1 12 0M46 36a20 20 0 0 1 40 0M53 36a13 13 0 0 1 26 0M60 36a6 6 0 0 1 12 0M90 36a20 20 0 0 1 40 0M97 36a13 13 0 0 1 26 0M104 36a6 6 0 0 1 12 0"/>
+        </svg>
+      </header>
+
+      <div class="duo">
+        <div class="panel panel--left reveal">
+          <p class="panel__text">Le CO<sub>2</sub> dissous ne disparaît pas&nbsp;: il réagit avec l'eau et la rend plus acide. Pour les coquillages, les coraux et une partie du plancton, fabriquer une coquille ou un squelette devient plus difficile.</p>
+        </div>
+        <figure class="sketch reveal" aria-hidden="true">
+          <svg viewBox="0 0 320 220" focusable="false">
+            <path d="M40 60q8-6 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
+            <circle cx="90" cy="96" r="5"/><circle cx="78" cy="96" r="3.5"/><circle cx="102" cy="96" r="3.5"/>
+            <circle cx="170" cy="118" r="5"/><circle cx="158" cy="118" r="3.5"/><circle cx="182" cy="118" r="3.5"/>
+            <path class="dash" d="M96 104L160 112M176 126L206 150"/>
+            <path d="M196 196Q206 152 236 150Q266 152 276 196Z"/>
+            <path d="M236 150V196M220 156L212 196M252 156L260 196"/>
+            <path class="dash" d="M290 170h14M286 182h18M292 194h10"/>
+          </svg>
+        </figure>
+      </div>
+
+      <!-- Interaction signature : le curseur du pH dissout la coquille -->
+      <div class="panel stat ph reveal">
+        <p class="stat__claim">
+          <span class="stat__num">≈&nbsp;+30&nbsp;%</span>
+          <span class="stat__label">d'acidité dans l'eau de surface <span class="pill">depuis la révolution industrielle</span> <span class="pill">pH&nbsp;8,2 → 8,1</span></span>
+        </p>
+        <div class="ph__play">
+          <figure class="ph__shell" aria-hidden="true">
+            <svg viewBox="0 0 160 130" focusable="false">
+              <path class="ph__edge" pathLength="100" d="M80 18C46 18 18 48 14 96Q47 116 80 116T146 96C142 48 114 18 80 18Z"/>
+              <path class="ph__rib" pathLength="100" d="M80 116V22M80 116L50 30M80 116L110 30M80 116L30 52M80 116L130 52M80 116L18 80M80 116L142 80"/>
+              <path class="ph__hinge" pathLength="100" d="M64 116Q80 128 96 116"/>
+            </svg>
+          </figure>
+          <div class="ph__control">
+            <label class="ph__label" for="ph-range">Faites glisser pour changer le pH de l'eau</label>
+            <input class="ph__range" id="ph-range" type="range" min="0" max="2" step="1" value="1" aria-valuetext="pH 8,1 : aujourd'hui">
+            <div class="ph__ticks" aria-hidden="true"><span>8,2<br>vers 1850</span><span>8,1<br>aujourd'hui</span><span>7,8<br>en 2100&nbsp;?</span></div>
+            <p class="ph__out" id="ph-out" aria-live="polite">pH&nbsp;8,1 aujourd'hui&nbsp;: environ 30&nbsp;% d'acidité en plus qu'avant l'ère industrielle. La coquille se forme moins bien.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="duo duo--reverse">
+        <figure class="sketch sketch--small reveal" aria-hidden="true">
+          <svg viewBox="0 0 120 50" focusable="false">
+            <path d="M30 25Q58 6 94 25Q58 44 30 25Z"/>
+            <path d="M30 25L12 12Q18 25 12 38L30 25"/>
+            <circle cx="84" cy="22" r="1.8"/>
+            <circle cx="104" cy="14" r="2.5"/><circle cx="112" cy="6" r="1.5"/>
+          </svg>
+        </figure>
+        <div class="panel panel--right reveal">
+          <p class="panel__text">La mer s'essouffle aussi. Plus chaude, elle retient moins d'oxygène&nbsp;: les poissons et le plancton doivent fuir certaines zones, devenues presque sans vie.</p>
+          <dl class="twin">
+            <div class="twin__item"><dt class="twin__num">−2&nbsp;%</dt><dd class="twin__label">d'oxygène dans l'océan depuis les années 1950</dd></div>
+            <div class="twin__item"><dt class="twin__num">×4</dt><dd class="twin__label">pour le volume des eaux sans oxygène depuis les années 1960</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHAPITRE 04 · ZONE DE MINUIT : PLASTIQUE, COP31, AIRES PROTÉGÉES — partie 2 ===================== -->
+    <section id="chapitre-4" class="chapter chapter--p2 chapter--proteger" aria-labelledby="titre-4">
+      <header class="intro reveal">
+        <p class="kicker">Chapitre 04</p>
+        <h2 id="titre-4" class="intro__title">
+          <span class="intro__line">Ce qu'on y jette</span>
+          <span class="intro__line intro__line--soft">et ce qu'on protège</span>
+        </h2>
+        <svg class="motif" viewBox="0 0 132 36" aria-hidden="true" focusable="false">
+          <path d="M2 36a20 20 0 0 1 40 0M9 36a13 13 0 0 1 26 0M16 36a6 6 0 0 1 12 0M46 36a20 20 0 0 1 40 0M53 36a13 13 0 0 1 26 0M60 36a6 6 0 0 1 12 0M90 36a20 20 0 0 1 40 0M97 36a13 13 0 0 1 26 0M104 36a6 6 0 0 1 12 0"/>
+        </svg>
+      </header>
+
+      <!-- Lien avec une autre thématique : le plastique -->
+      <div class="duo">
+        <div class="panel panel--left reveal">
+          <p class="panel__text">Nous y ajoutons nos déchets. Une bouteille jetée loin de la côte peut finir dans une rivière, puis dans la mer. Là, le plastique se fragmente en morceaux de plus en plus petits, jusque dans les grands fonds.</p>
+          <p class="stat__claim stat__claim--small">
+            <span class="stat__num stat__num--small">1,7&nbsp;Mt</span>
+            <span class="stat__label">de plastique sont arrivées dans les océans <span class="pill">en 2019</span></span>
+          </p>
+        </div>
+        <figure class="sketch reveal" aria-hidden="true">
+          <svg viewBox="0 0 320 220" focusable="false">
+            <path d="M10 120q12.5-7 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0"/>
+            <path d="M150 112L182 92Q194 86 200 96L204 102Q206 112 196 118L164 136Q154 140 148 132L144 126Q140 118 150 112Z"/>
+            <path d="M200 96L214 88M206 92L210 100"/>
+            <path class="dash" d="M60 160l6 4M110 178l4 -5M170 170l5 3M230 186l3 -4M80 200l4 2M200 204l5 -2"/>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="panel panel--right reveal">
+        <p class="panel__text">Les États, eux, avancent lentement. En novembre 2026, à Antalya, la COP31 s'est terminée sans accord sur le «&nbsp;pacte d'Antalya&nbsp;». Le texte sur l'océan, défendu notamment par les Fidji, n'a pas été retenu.</p>
+      </div>
+
+      <!-- Graphique en barres : ce qui est protégé, face à l'objectif -->
+      <div class="panel stat protect reveal">
+        <h3 class="protect__title">Combien d'océan est protégé&nbsp;?</h3>
+        <ul class="protect__list">
+          <li class="protect__row protect__row--goal" style="--v: 30; --i: 0">
+            <span class="protect__label">Objectif mondial pour 2030</span>
+            <span class="protect__track" aria-hidden="true"><span class="protect__bar"></span></span>
+            <span class="protect__val">30&nbsp;%</span>
+          </li>
+          <li class="protect__row" style="--v: 9.73; --i: 1">
+            <span class="protect__label">Océan couvert par des aires marines protégées</span>
+            <span class="protect__track" aria-hidden="true"><span class="protect__bar"></span></span>
+            <span class="protect__val">9,73&nbsp;%</span>
+          </li>
+          <li class="protect__row" style="--v: 3.6; --i: 2">
+            <span class="protect__label">Océan fortement ou totalement protégé</span>
+            <span class="protect__track" aria-hidden="true"><span class="protect__bar"></span></span>
+            <span class="protect__val">3,6&nbsp;%</span>
+          </li>
+          <li class="protect__row" style="--v: 1.45; --i: 3">
+            <span class="protect__label">Haute mer protégée (eaux de tous, 61&nbsp;% de l'océan)</span>
+            <span class="protect__track" aria-hidden="true"><span class="protect__bar"></span></span>
+            <span class="protect__val">1,45&nbsp;%</span>
+          </li>
+        </ul>
+        <p class="stat__note">Chiffres de décembre 2026. En 2022, les États se sont engagés à protéger au moins 30&nbsp;% des mers d'ici 2030.</p>
+      </div>
+
+      <div class="panel panel--left panel--hope reveal">
+        <p class="kicker kicker--small">Une avancée réelle</p>
+        <p class="panel__text">Le <strong>traité sur la haute mer</strong> est entré en vigueur le 17&nbsp;janvier 2026. Pour la première fois, des aires protégées pourront être créées dans les eaux qui n'appartiennent à aucun pays. Sa première conférence se tiendra en janvier 2027, à New York.</p>
+      </div>
+
+    </section>
+
+    <!-- ===================== CHAPITRE 05 · LE FOND : AGIR — partie 2 ===================== -->
+    <section id="chapitre-5" class="chapter chapter--p2 chapter--agir" aria-labelledby="titre-5">
+      <header class="intro reveal">
+        <p class="kicker">Chapitre 05</p>
+        <h2 id="titre-5" class="intro__title">
+          <span class="intro__line">Agir</span>
+          <span class="intro__line intro__line--soft">depuis le fond</span>
+        </h2>
+        <svg class="motif" viewBox="0 0 132 36" aria-hidden="true" focusable="false">
+          <path d="M2 36a20 20 0 0 1 40 0M9 36a13 13 0 0 1 26 0M16 36a6 6 0 0 1 12 0M46 36a20 20 0 0 1 40 0M53 36a13 13 0 0 1 26 0M60 36a6 6 0 0 1 12 0M90 36a20 20 0 0 1 40 0M97 36a13 13 0 0 1 26 0M104 36a6 6 0 0 1 12 0"/>
+        </svg>
+      </header>
+
+      <p class="agir__lede reveal">La mer limite le réchauffement depuis des décennies. À notre tour de la protéger&nbsp;: chez soi, avec d'autres, et en citoyen·ne.</p>
+
+      <ul class="actions">
+        <li class="panel action reveal">
+          <p class="action__level">En citoyen·ne</p>
+          <h3 class="action__title">Interpeller ses élu·es</h3>
+          <p class="panel__text">Demandez ce qui est fait pour la partie belge de la mer du Nord et pour l'objectif de 30&nbsp;% d'aires protégées. Avant de voter, comparez ce que les programmes disent de l'océan.</p>
+          <ul class="action__links">
+            <li><a class="link" href="https://www.lachambre.be" target="_blank" rel="noopener">Trouver ses député·es à la Chambre <span class="visually-hidden">(nouvel onglet)</span></a></li>
+            <li><a class="link" href="https://www.europarl.europa.eu/meps/fr/home" target="_blank" rel="noopener">Trouver ses eurodéputé·es <span class="visually-hidden">(nouvel onglet)</span></a></li>
+          </ul>
+        </li>
+        <li class="panel action reveal">
+          <p class="action__level">Ensemble</p>
+          <h3 class="action__title">S'engager dans une association</h3>
+          <p class="panel__text">Un nettoyage de plage ou de berge, une campagne pour une pêche durable&nbsp;: à plusieurs, on va plus loin.</p>
+          <ul class="action__links">
+            <li><a class="link" href="https://surfrider.eu" target="_blank" rel="noopener">Surfrider Foundation Europe&nbsp;: nettoyages de plages <span class="visually-hidden">(nouvel onglet)</span></a></li>
+            <li><a class="link" href="https://seas-at-risk.org" target="_blank" rel="noopener">Seas At Risk, réseau européen basé à Bruxelles <span class="visually-hidden">(nouvel onglet)</span></a></li>
+          </ul>
+        </li>
+        <li class="panel action reveal">
+          <p class="action__level">Au quotidien</p>
+          <h3 class="action__title">Réduire son plastique</h3>
+          <p class="panel__text">Gourde, vrac, contenants réutilisables, bon tri&nbsp;: chaque emballage évité, c'est un déchet de moins qui peut rejoindre une rivière, puis la mer.</p>
+          <ul class="action__links">
+            <li><a class="link" href="https://www.breakfreefromplastic.org" target="_blank" rel="noopener">Break Free From Plastic&nbsp;: le mouvement contre le plastique jetable <span class="visually-hidden">(nouvel onglet)</span></a></li>
+          </ul>
+        </li>
+        <li class="panel action reveal">
+          <p class="action__level">Autour de soi</p>
+          <h3 class="action__title">Faire circuler l'info</h3>
+          <p class="panel__text">Beaucoup ignorent ce que la mer fait pour nous. Partagez ce récit, ou le chiffre qui vous a le plus marqué·e.</p>
+          <p class="action__share">
+            <button class="btn" type="button" id="copy-link" hidden>Copier le lien du récit</button>
+            <span class="action__status" id="copy-link-status" role="status"></span>
+          </p>
+        </li>
+      </ul>
+
+      <!-- Le message dans la bouteille : on coche ses engagements, le texte s'écrit tout seul -->
+      <div class="bottle reveal">
+        <figure class="bottle__art" aria-hidden="true">
+          <svg viewBox="0 0 120 240" focusable="false">
+            <path d="M48 8H72V18H48Z"/>
+            <path d="M50 18V52Q50 62 40 72Q22 90 22 120V216Q22 230 36 230H84Q98 230 98 216V120Q98 90 80 72Q70 62 70 52V18"/>
+            <path class="bottle__paper" d="M42 110Q60 104 78 110V200Q60 194 42 200Z"/>
+            <path class="dash" d="M50 126H70M50 140H70M50 154H66M50 168H70M50 182H62"/>
+          </svg>
+        </figure>
+        <form class="bottle__form" id="bottle-form" action="#">
+          <fieldset class="bottle__choices">
+            <legend class="bottle__legend">Un message dans une bouteille&nbsp;: cochez vos engagements</legend>
+            <label class="check"><input type="checkbox" name="pledge" value="Je réduis le plastique jetable : gourde, vrac, contenants réutilisables."> Je réduis le plastique jetable</label>
+            <label class="check"><input type="checkbox" name="pledge" value="Je choisis du poisson issu de pêcheries gérées, et je lis l'étiquette."> Je choisis mieux mon poisson</label>
+            <label class="check"><input type="checkbox" name="pledge" value="Je participe à un nettoyage de plage ou de berge."> Je participe à un nettoyage</label>
+            <label class="check"><input type="checkbox" name="pledge" value="Je soutiens une association qui protège la mer."> Je soutiens une association</label>
+            <label class="check"><input type="checkbox" name="pledge" value="J'écris à mes élu·es pour savoir ce qu'ils et elles font pour l'océan."> J'écris à mes élu·es</label>
+            <label class="check"><input type="checkbox" name="pledge" value="Je raconte autour de moi ce que la mer fait pour nous."> Je partage ce que j'ai appris</label>
+          </fieldset>
+          <div class="panel letter">
+            <h3 class="letter__title">Mon message</h3>
+            <p class="letter__text" id="letter-text">Cochez au moins un engagement&nbsp;: votre message s'écrira ici.</p>
+            <p class="letter__actions">
+              <button class="btn" type="button" id="copy-letter" hidden disabled>Copier mon message</button>
+              <span class="action__status" id="letter-status" role="status"></span>
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <p class="agir__end reveal">Si l'océan nous protège, qui protège l'océan&nbsp;? <span class="agir__end-soft">À nous de le protéger en retour.</span></p>
+
+      <!-- Le fond : algues et sol où les déchets viennent se poser (décoratif) -->
+      <div class="seabed" aria-hidden="true">
+        <svg class="seabed__plant seabed__plant--a" viewBox="0 0 160 220" focusable="false">
+          <path d="M80 220V110M80 165Q58 152 44 124Q34 100 48 92M80 140Q98 120 120 112Q140 102 136 84M80 110Q72 78 84 38M92 152Q116 150 132 130"/>
+        </svg>
+        <svg class="seabed__plant seabed__plant--b" viewBox="0 0 130 220" focusable="false">
+          <path d="M60 220Q48 150 70 66Q88 142 60 220ZM60 210Q20 190 8 150Q42 160 60 210ZM66 200Q100 170 120 138Q112 180 66 200Z"/>
+        </svg>
+        <svg class="seabed__plant seabed__plant--c" viewBox="0 0 80 120" focusable="false">
+          <path d="M40 120Q34 80 22 60M40 120Q42 70 52 40M40 120Q50 96 66 86"/>
+        </svg>
+        <!-- Sans animation (mouvement réduit, ou sans JavaScript) : les déchets sont déjà au fond -->
+        <svg class="seabed__trash seabed__trash--bouteille" focusable="false"><use href="#dechet-bouteille"/></svg>
+        <svg class="seabed__trash seabed__trash--sac" focusable="false"><use href="#dechet-sac"/></svg>
+        <svg class="seabed__trash seabed__trash--film" focusable="false"><use href="#dechet-film"/></svg>
+        <svg class="seabed__floor" viewBox="0 0 1440 60" preserveAspectRatio="none" focusable="false">
+          <path d="M0 34Q240 22 480 32T960 30T1440 26"/>
+        </svg>
+      </div>
+    </section>
 
   </main>
 
 
   <script src="js/partie-1.js" defer></script>
-  <!-- <script src="js/partie-2.js" defer></script> -->
+  <script src="js/aurora-flow.js" defer></script>
+  <script src="js/partie-2.js" defer></script>
 </body>
 </html>

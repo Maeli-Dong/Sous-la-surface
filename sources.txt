@@ -28,6 +28,65 @@ Chapitre 03 · « ≈ 1/4 du CO₂ est absorbé chaque année par l'océan »
 À recouper (signalé dans le dossier thématique) : vérifier les chiffres
 exacts dans les rapports avant la remise.
 
+--- Partie 2 : chapitres 04 à 07 (sources vérifiées le 7 et le 10 déc. 2026) ---
+
+Chapitre 04 · « ≈ +30 % d'acidité depuis la révolution industrielle », pH 8,2 → 8,1,
+  et ≈ 7,8 en 2100 si les émissions continuent (curseur du pH)
+  NOAA, « Ocean acidification » (page mise à jour le 7 oct. 2026).
+  https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification
+  Consulté le : 07/12/2026
+  Note : une baisse de 0,1 du pH ≈ +26 % ; la NOAA arrondit à « environ 30 % ».
+
+Chapitre 04 · « −2 % d'oxygène depuis les années 1950 » et
+  « ×4 pour le volume des eaux sans oxygène depuis les années 1960 »
+  UICN, Issues brief « Ocean deoxygenation » (déc. 2019).
+  https://iucn.org/resources/issues-brief/ocean-deoxygenation
+  Consulté le : 10/12/2026
+
+Chapitre 05 · « 84,4 % de la surface des récifs coralliens a subi un stress
+  thermique capable de les blanchir » (1er janv. 2023 → 30 sept. 2025)
+  NOAA Coral Reef Watch, rapport sur le blanchissement (mis à jour le 2 juin 2026).
+  https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php
+  Consulté le : 10/12/2026
+
+Chapitre 05 · Montée de la mer : 2,0 mm/an en 1993 → 4,4 mm/an aujourd'hui
+  NASA, Vital Signs « Global mean sea level » (pas de date sur la page).
+  https://sealevel.nasa.gov/vital-signs/global-mean-sea-level/
+  Consulté le : 10/12/2026
+
+Chapitre 06 · « 1,7 million de tonnes de plastique arrivées dans les océans en 2019 »
+  OCDE, communiqué « Plastic pollution is growing relentlessly… » (22 févr. 2022, maj. 9 avr. 2025).
+  https://www.oecd.org/en/about/news/press-releases/2022/02/plastic-pollution-is-growing-relentlessly-as-waste-management-and-recycling-fall-short.html
+  Consulté le : 10/12/2026
+
+Chapitre 06 · COP31 : fin sans accord sur le « pacte d'Antalya », texte sur l'océan
+  (défendu notamment par les Fidji) non retenu
+  Carbon Brief, « COP31: Key outcomes agreed at the UN climate talks in Antalya »
+  et « …for food, forests, oceans and nature » (nov. 2026).
+  https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya
+  https://www.carbonbrief.org/cop31-key-outcomes-for-food-forests-oceans-and-nature-at-the-un-climate-talks-in-antalya
+  Consulté le : 10/12/2026 (aucun texte officiel de la CCNUCC lu)
+
+Chapitre 06 · Graphique « Combien d'océan est protégé ? » (chiffres en direct : déc. 2026)
+  - 9,73 % en aires marines protégées ; 1,45 % de la haute mer (61 % de l'océan)
+    Protected Planet (PNUE-WCMC & UICN), page « Marine protected areas ».
+    https://www.protectedplanet.net/en/thematic-areas/marine-protected-areas
+  - 3,6 % fortement ou totalement protégé : MPAtlas (évaluation du 8 déc. 2026).
+    https://mpatlas.org
+  - Objectif 30 % d'ici 2030 : CDB, Cadre mondial de Kunming-Montréal, cible 3 (2022).
+    https://www.cbd.int/gbf/targets/3
+  Consulté le : 10/12/2026 — À REVÉRIFIER juste avant la remise (chiffres mis à jour en continu)
+
+Chapitre 06 et 07 · Traité sur la haute mer (accord BBNJ) : en vigueur le 17 janv. 2026,
+  première conférence des Parties du 11 au 22 janv. 2027 à New York (avancée réelle)
+  Nations unies, site de l'accord BBNJ.
+  https://www.un.org/bbnjagreement/en
+  Consulté le : 07/12/2026
+
+Chapitre 07 · Liens « Agir » (à rouvrir avant la remise : sites toujours actifs ?)
+  https://www.lachambre.be · https://www.europarl.europa.eu/meps/fr/home
+  https://surfrider.eu · https://seas-at-risk.org · https://www.breakfreefromplastic.org
+
 ========================================
 IMAGES
 ========================================
@@ -50,6 +109,12 @@ BIBLIOTHÈQUE
 Three.js r170 — three.js authors, licence MIT (https://threejs.org)
   copie locale : js/vendor/three.module.min.js
   utilisée pour les poissons et les bulles en 3D.
+
+Aurora Flow — Componentry (registre shadcn : @componentry/aurora-flow)
+  Licence : À COMPLÉTER (vérifier sur la page du composant avant la remise)
+  adaptation : js/aurora-flow.js (composant React réécrit en JavaScript simple,
+  shader simplifié, couleurs de la palette Figma).
+  utilisé pour le voile de lumière qui ondule sur le dégradé de fond.
 
 ========================================
 TYPOGRAPHIES
