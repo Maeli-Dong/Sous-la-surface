@@ -501,12 +501,23 @@
       <ul class="actions">
         <li class="panel action reveal">
           <p class="action__level">En citoyen·ne</p>
-          <h3 class="action__title">Interpeller ses élu·es</h3>
-          <p class="panel__text">Demandez ce qui est fait pour la partie belge de la mer du Nord et pour l'objectif de 30&nbsp;% d'aires protégées. Avant de voter, comparez ce que les programmes disent de l'océan.</p>
-          <ul class="action__links">
-            <li><a class="link" href="https://www.lachambre.be" target="_blank" rel="noopener">Trouver ses député·es à la Chambre <span class="visually-hidden">(nouvel onglet)</span></a></li>
-            <li><a class="link" href="https://www.europarl.europa.eu/meps/fr/home" target="_blank" rel="noopener">Trouver ses eurodéputé·es <span class="visually-hidden">(nouvel onglet)</span></a></li>
-          </ul>
+          <h3 class="action__title">Signer la pétition</h3>
+          <p class="panel__text">Pour protéger réellement 30&nbsp;% de la mer du Nord belge d'ici 2030&nbsp;: ajoutez votre nom.</p>
+          <p class="petition__note">Exercice d'un projet pédagogique&nbsp;: votre nom reste sur cette page, rien n'est envoyé.</p>
+          <form class="petition" id="petition-form">
+            <p class="petition__field">
+              <label for="petition-prenom">Prénom</label>
+              <input id="petition-prenom" name="prenom" type="text" autocomplete="given-name" required>
+            </p>
+            <p class="petition__field">
+              <label for="petition-nom">Nom</label>
+              <input id="petition-nom" name="nom" type="text" autocomplete="family-name" required>
+            </p>
+            <p class="action__share">
+              <button class="btn" type="submit">Envoyer ma pétition</button>
+              <span class="action__status" id="petition-status" role="status"></span>
+            </p>
+          </form>
         </li>
         <li class="panel action reveal">
           <p class="action__level">Ensemble</p>
@@ -548,7 +559,7 @@
         </figure>
         <form class="bottle__form" id="bottle-form" action="#">
           <fieldset class="bottle__choices">
-            <legend class="bottle__legend">Un message dans une bouteille&nbsp;: cochez vos engagements</legend>
+            <legend class="bottle__legend">Faites-nous part de votre engagement</legend>
             <label class="check"><input type="checkbox" name="pledge" value="Je réduis le plastique jetable : gourde, vrac, contenants réutilisables."> Je réduis le plastique jetable</label>
             <label class="check"><input type="checkbox" name="pledge" value="Je choisis du poisson issu de pêcheries gérées, et je lis l'étiquette."> Je choisis mieux mon poisson</label>
             <label class="check"><input type="checkbox" name="pledge" value="Je participe à un nettoyage de plage ou de berge."> Je participe à un nettoyage</label>
@@ -557,10 +568,10 @@
             <label class="check"><input type="checkbox" name="pledge" value="Je raconte autour de moi ce que la mer fait pour nous."> Je partage ce que j'ai appris</label>
           </fieldset>
           <div class="panel letter">
-            <h3 class="letter__title">Mon message</h3>
+            <h3 class="letter__title">Mon engagement</h3>
             <p class="letter__text" id="letter-text">Cochez au moins un engagement&nbsp;: votre message s'écrira ici.</p>
             <p class="letter__actions">
-              <button class="btn" type="button" id="copy-letter" hidden disabled>Copier mon message</button>
+              <button class="btn" type="button" id="copy-letter" hidden disabled>Envoyer mon engagement</button>
               <span class="action__status" id="letter-status" role="status"></span>
             </p>
           </div>
@@ -609,6 +620,7 @@
   <!-- Pied de page demandé par les consignes : mention et lien vers les sources -->
   <footer class="site-footer">
     <p class="site-footer__legal">Projet pédagogique, non officiel.</p>
+    <p class="site-footer__legal">Les formulaires sont fictifs&nbsp;: aucune donnée n'est envoyée ni conservée.</p>
     <p class="site-footer__legal"><a class="site-footer__link" href="references.html">Sources et crédits</a></p>
   </footer>
 

@@ -131,6 +131,20 @@
     });
   }
 
+  /* ---------- 3 bis. La pétition (pas de serveur : confirmation sur la page) ---------- */
+  const petition = document.getElementById('petition-form');
+  const petitionStatus = document.getElementById('petition-status');
+  if (petition && petitionStatus) {
+    petition.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prenom = petition.elements.prenom.value.trim();
+      const nom = petition.elements.nom.value.trim();
+      if (!prenom || !nom) { flash(petitionStatus, 'Indiquez votre prénom et votre nom.'); return; }
+      petition.reset();
+      flash(petitionStatus, `Merci ${prenom} ${nom} ! Projet pédagogique : votre signature n'est envoyée nulle part.`);
+    });
+  }
+
   /* ---------- 4. Le message dans la bouteille ---------- */
   const form = document.getElementById('bottle-form');
   const letter = document.getElementById('letter-text');
@@ -177,10 +191,10 @@
     };
     form.addEventListener('change', update);
 
-    copyLetter.addEventListener('click', async () => {
-      const text = compose();
-      if (!text) return;
-      flash(letterStatus, (await copyText(text)) ? 'Message copié : à vous de le faire circuler.' : 'Copie impossible : sélectionnez le texte à la main.');
+    // pas de serveur : l'envoi est confirmé sur la page
+    copyLetter.addEventListener('click', () => {
+      if (!compose()) return;
+      flash(letterStatus, 'Merci ! Projet pédagogique : votre engagement n\'est envoyé nulle part, à vous de le faire vivre.');
     });
   }
 

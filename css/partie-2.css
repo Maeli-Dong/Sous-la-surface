@@ -296,6 +296,28 @@
 .action__status { font-size: var(--fs-small); font-weight: 300; letter-spacing: 0.03em; }
 .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
 
+/* ---- Pétition ---- */
+.petition { display: grid; gap: var(--space-s); }
+.petition__note {
+  margin: 0;
+  font-size: 1rem; font-weight: 300; letter-spacing: 0.03em;
+  color: rgb(255 255 255 / 0.82);
+}
+.petition__field { display: grid; gap: var(--space-2xs); margin: 0; }
+.petition__field label {
+  font-size: 1rem; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase;
+}
+.petition__field input {
+  min-height: var(--tap);
+  padding: 0.5rem 0.75rem;
+  font: inherit; font-size: 1rem; font-weight: 300; letter-spacing: 0.03em;
+  color: #fff;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 0;
+}
+.petition__field input:focus-visible { outline: 2px solid var(--vermillon); outline-offset: 2px; }
+
 /* ---- Le message dans la bouteille ---- */
 .bottle {
   display: grid;
