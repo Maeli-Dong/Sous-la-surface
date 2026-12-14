@@ -70,8 +70,8 @@ J'ai codé avec **Claude Code** (assistant IA). C'est à noter dans le journal I
   - les demandes principales ;
   - ce que j'ai gardé, corrigé ou refusé, et pourquoi.
   - Exemples à citer : la mélodie trop forte avec un écho désagréable, d'où le retour au fichier d'origine ; le curseur de volume, ajouté puis retiré ; les déchets qui chevauchaient le sol, corrigés.
-- [ ] **Liste de contrôle UX finale** de mes chapitres (page 13 des consignes). Pour chaque ligne : « conforme », « à corriger » ou « écarté, avec raison ».
-- [ ] **Scores Lighthouse avant et après corrections**, avec au moins trois corrections par rapport au premier audit.
+- [x] **Liste de contrôle UX finale** de mes chapitres (`liste-controle-maria.md`, tests faits le 14/12/2026) (page 13 des consignes). Pour chaque ligne : « conforme », « à corriger » ou « écarté, avec raison ».
+- [x] **Scores Lighthouse avant et après corrections** (captures dans `lighthouse/`), avec au moins trois corrections par rapport au premier audit.
 - [ ] **Fichier Figma** complet, partagé avec l'enseignant. Le tableau des sources et licences doit aussi être à jour sur la page Recherche.
 - [ ] **Préparer la présentation** :
   - mes chapitres ;

@@ -21,6 +21,16 @@
 .chapter--suite { padding-top: 0; }
 .intro--suite { min-height: 50vh; }
 .intro--suite .intro__title { font-size: clamp(2rem, 0.8rem + 4vw, 4.75rem); }
+/* La 2e ligne du titre (16 px, fine) est posée directement sur le dégradé, sans panneau.
+   À l'endroit le plus clair des récifs, blanc sur lagon = 3,9:1 seulement (minimum 4,5:1).
+   Un voile « nuit » très doux derrière la ligne, comme pour les panneaux, assombrit le fond
+   (6:1 au plus clair). Les bords sont fondus par l'ombre : on ne voit pas de bande. */
+.chapter--recifs .intro__line--soft {   /* seulement aux récifs : ailleurs le fond est assez sombre */
+  padding: 0.3em 1em;
+  border-radius: var(--radius-pill);
+  background: rgb(36 55 76 / 0.4);
+  box-shadow: 0 0 1.2em 0.6em rgb(36 55 76 / 0.4);
+}
 
 @media (max-width: 48rem) {
   .chapter--p2 { gap: 18vh; }
@@ -548,7 +558,7 @@ body > .site-footer {
   font-weight: 300;
   line-height: 1.6;
   opacity: 1;
-  color: rgb(255 255 255 / 0.85);
+  color: #fff;   /* blanc plein : 5,4:1 mesuré à l'endroit le plus clair (récifs) ; à 85 % on tombait à 4,4:1 */
 }
 .chapter .source a { text-decoration-color: rgb(255 255 255 / 0.45); }
 .chapter .source a:hover { text-decoration-color: var(--vermillon); }

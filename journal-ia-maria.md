@@ -7,7 +7,7 @@ Mes chapitres : partie 2 (`css/partie-2.css`, `js/partie-2.js`).
 
 - **Claude Code**, l'assistant de code d'Anthropic, dans l'application de bureau Claude et dans VS Code (modèle Claude Opus), du 12 au 14 décembre 2026.
 - `AGENTS.md` à la racine décrit le projet pour l'assistant : règles d'accessibilité, Baseline Widely available, `prefers-reduced-motion`, variables Figma, fichiers de chacune. Je l'ai fait mettre à jour à chaque grosse modification.
-- **Modern Web Guidance** : pas installé pendant les deux premières séances (12 et 13 décembre). Installé le 13 décembre (`npx modern-web-guidance@latest install`) : le guide est dans `.agents/skills/modern-web-guidance/`, relié à Claude Code par `.claude/skills/`. À partir de là, l'assistant peut s'appuyer sur ces guides. *(À compléter : préciser pour quelles demandes il s'en est servi.)*
+- **Modern Web Guidance** : pas installé pendant les deux premières séances (12 et 13 décembre). Installé le 13 décembre (`npx modern-web-guidance@latest install`) : le guide est dans `.agents/skills/modern-web-guidance/`, relié à Claude Code par `.claude/skills/`. À partir de là, l'assistant peut s'appuyer sur ces guides. Il s'en est servi deux fois : pour le pied de page (recherche « accessible page footer landmark », puis le guide HTML sur les repères `header`/`main`/`footer`), et le 14 décembre pour la correction de contraste (guide « color » : 4,5:1 pour le texte courant, 3:1 pour le grand texte, et un `text-shadow` ne compte pas comme correction car il disparaît en mode contraste élevé ; d'où le voile « nuit » derrière la ligne trop claire plutôt qu'un halo). Pour les autres demandes, il a suivi les règles d'`AGENTS.md` sans ouvrir les guides.
 
 ## Demandes principales
 
