@@ -92,9 +92,9 @@ J'ai codé avec **Claude Code** (assistant IA). C'est à noter dans le journal I
 - [ ] **Revérifier les chiffres** sur leurs sources avant la remise, en particulier les aires protégées et le traité sur la haute mer.
 - [ ] **Three.js** : les consignes demandent un chargement depuis un CDN avec un commentaire qui explique pourquoi. C'est aujourd'hui une copie locale (`js/vendor/`) : la charger depuis un CDN, ou justifier ce choix dans le commentaire.
 - [ ] **Poids des fichiers** (liste de contrôle « Performance ») :
-  - `accueil-vague.mp4` fait **65 Mo**, c'est très lourd pour la vidéo d'accueil : la compresser ;
-  - `assets/366159__dcsfx__underwater-loop-amb.wav` fait **66 Mo** et n'est pas utilisé : à ne pas mettre en ligne ;
-  - plusieurs fichiers ne sont pas utilisés : `grotte.jpg`, `caustiques.jpg`, `ville.jpg`, `mer-accueil.jpg`, `video-accueil-poster.jpg`, `eau-qui-bouge.mp4`, `mer.jpg` ;
+  - [x] `accueil-vague.mp4` compressée le 14/12/2026 : de 68 Mo à 10 Mo (1280 × 720, 24 images/s, sans piste son) ;
+  - [x] `assets/366159__dcsfx__underwater-loop-amb.wav` (66 Mo, inutilisé) : n'est plus dans le dossier ;
+  - [x] fichiers inutilisés supprimés le 14/12/2026 : `grotte.jpg`, `caustiques.jpg`, `ville.jpg`, `mer-accueil.jpg`, `video-accueil-poster.jpg`, `eau-qui-bouge.mp4`, `mer.jpg` ;
   - les images en WebP ou AVIF sont préférables.
 - [x] **Modern Web Guidance** installé dans le projet le 13/12/2026 (`npx modern-web-guidance@latest install`) : `.agents/skills/modern-web-guidance/`, lien pour Claude Code dans `.claude/skills/`, `skills-lock.json`.
 
