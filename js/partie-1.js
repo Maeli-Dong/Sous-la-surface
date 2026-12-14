@@ -746,7 +746,8 @@ void main(){
     .map((el) => ({ el, max: 0, fromRight: el.dataset.from === 'right' }));
   const orbitEls = [...document.querySelectorAll('.chapter--chaleur .panel, .chapter--co2 .panel, .chapter--p2:not(.chapter--agir) .panel, .sketch')];
   const agirTitle = document.querySelector('#chapitre-5 .intro__title');
-  const B = { x: innerWidth * 0.62, y: innerHeight * 1.2, a: 0, popped: false };
+  // vx/vy : vitesse (ressort amorti, sans à-coups) ; w : raideur lissée ; orbitEl : bloc suivi
+  const B = { x: innerWidth * 0.62, y: innerHeight * 1.2, vx: 0, vy: 0, w: 2, a: 0, orbitEl: null, popped: false };
 
   function updateBubble(dt, still) {
     if (!bubbleEl) return;
@@ -798,26 +799,35 @@ void main(){
 
     let tx, ty, speed;
     const size = bubbleEl.offsetWidth || 200;
+    if (near || best) B.orbitEl = null;
     if (near) {                    // 4. elle rejoint le titre « Agir » pour y éclater
       tx = ar.left + ar.width / 2; ty = Math.max(ar.top + ar.height / 2, S.vh * 0.5); speed = 3.5;
     } else if (best) {             // 1. elle traverse le titre en cours et le dévoile
       tx = best.x; ty = best.y; speed = 9;
     } else {
       // 2. le bloc le plus proche du milieu de l'écran
-      let orbit = null, od = Infinity;
+      //    (le bloc suivi est gardé tant qu'un autre n'est pas nettement plus proche : pas de va-et-vient)
+      let orbit = null, orbitEl = null, od = Infinity;
       for (const el of orbitEls) {
         const r = el.getBoundingClientRect();
         if (r.bottom < S.vh * 0.15 || r.top > S.vh * 0.85) continue;
-        const d = Math.abs(r.top + r.height / 2 - S.vh * 0.5);
-        if (d < od) { od = d; orbit = r; }
+        let d = Math.abs(r.top + r.height / 2 - S.vh * 0.5);
+        if (el === B.orbitEl) d -= S.vh * 0.15;
+        if (d < od) { od = d; orbit = r; orbitEl = el; }
       }
       if (orbit) {                 // elle tourne autour, sur une ellipse un peu plus grande que le bloc
-        B.a += dt * 0.42;
         const rx = orbit.width / 2 + size * 0.3, ry = orbit.height / 2 + size * 0.3;
+        if (orbitEl !== B.orbitEl) {
+          // nouveau bloc : on part de l'angle où se trouve déjà la bulle, au lieu de sauter de l'autre côté
+          B.a = Math.atan2((B.y - orbit.top - orbit.height / 2) / ry, (B.x - orbit.left - orbit.width / 2) / rx);
+          B.orbitEl = orbitEl;
+        }
+        B.a += dt * 0.42;
         tx = orbit.left + orbit.width / 2 + Math.cos(B.a) * rx;
         ty = orbit.top + orbit.height / 2 + Math.sin(B.a) * ry;
         speed = 2.2;
       } else {                     // 3. balade libre (deux mouvements lents qui se croisent)
+        B.orbitEl = null;
         tx = S.vw * (0.5 + 0.36 * Math.sin(S.t * 0.21) + 0.08 * Math.sin(S.t * 0.57 + 2));
         ty = S.vh * (0.5 + 0.28 * Math.sin(S.t * 0.29 + 1.3) + 0.06 * Math.sin(S.t * 0.71));
         speed = 1.2;
@@ -825,9 +835,14 @@ void main(){
     }
     tx = clamp(tx, size * 0.2, S.vw - size * 0.2);
     ty = clamp(ty, S.vh * 0.12, S.vh * 0.88);
-    const k = 1 - Math.exp(-dt * speed);
-    B.x += (tx - B.x) * k;
-    B.y += (ty - B.y) * k;
+    // ressort à amortissement critique : la vitesse reste continue quand la cible change,
+    // et la raideur passe en douceur d'un mode à l'autre (plus de coup de fouet)
+    B.w += (speed - B.w) * (1 - Math.exp(-dt * 2.5));
+    const kw = B.w;
+    B.vx += (kw * kw * (tx - B.x) - 2 * kw * B.vx) * dt;
+    B.vy += (kw * kw * (ty - B.y) - 2 * kw * B.vy) * dt;
+    B.x += B.vx * dt;
+    B.y += B.vy * dt;
 
     const w = Math.sin(S.t * 2.1) * 0.035;                  // elle tremble un peu, comme une vraie bulle
     bubbleEl.style.setProperty('--bx', B.x.toFixed(1) + 'px');
