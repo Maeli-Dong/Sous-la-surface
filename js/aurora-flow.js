@@ -5,6 +5,8 @@
    ici, c'est la même idée en JavaScript simple (le site n'a pas de framework).
    Le shader est repris et simplifié : des couches de bruit (fbm) se déforment
    lentement et dessinent des voiles de couleur avec la palette Figma.
+   Licence d'origine : MIT, Copyright (c) 2026 Harsh Jadhav
+   (https://github.com/harshjdhv/componentry/blob/main/LICENSE).
 
    Le canvas #aurora est posé sur le dégradé (#ocean) en « soft-light » :
    il ne remplace pas les couleurs des chapitres, il les fait onduler.

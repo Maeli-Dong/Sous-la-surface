@@ -42,6 +42,8 @@ Mes chapitres : partie 2 (`css/partie-2.css`, `js/partie-2.js`).
 | Le pied de page | **Retiré** à ma demande, à rétablir | Les consignes l'exigent : il est noté dans `bilan-rendu.md`. |
 | Les sources seulement sur une page à part | **Corrigé** : source et date sous chaque chiffre | La liste de contrôle demande que chaque donnée ait sa source. |
 | Le son coupé par défaut, l'arrêt du mouvement en mode réduit, le bouton pause | **Gardé** | C'est demandé par la liste de contrôle (son, mouvement). |
+| La grande bulle qui saccadait au défilement | **Corrigé** : mouvement lissé | Elle sautait d'une cible à l'autre ; elle glisse maintenant sans à-coups. |
+| Le favicon | **Ajouté** et relié dans les deux pages | Le navigateur cherchait `favicon.ico` et renvoyait une erreur (repérée par Lighthouse). |
 
 ## Ce que je retiens
 
