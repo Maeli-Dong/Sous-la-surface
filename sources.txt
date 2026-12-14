@@ -85,9 +85,11 @@ Chapitre 04 (zone de minuit) · Traité sur la haute mer (accord BBNJ) : en vigu
   https://www.un.org/bbnjagreement/en
   Consulté le : 07/12/2026
 
-Chapitre 05 (le fond : agir) · Liens « Agir » (à rouvrir avant la remise : sites toujours actifs ?)
-  https://www.lachambre.be · https://www.europarl.europa.eu/meps/fr/home
+Chapitre 05 (le fond : agir) · Liens « Agir »
+  Pétition « 30 % de la mer du Nord belge d'ici 2030 » : fictive (exercice, rien n'est envoyé) ;
+  l'objectif reprend la cible 3 du cadre de Kunming-Montréal — https://www.cbd.int/gbf/targets/3
   https://surfrider.eu · https://seas-at-risk.org · https://www.breakfreefromplastic.org
+  Consulté le : 14/12/2026
 
 ========================================
 IMAGES
@@ -113,7 +115,7 @@ Vagues sur la plage (en surface, à l'accueil ; laissent la place au fond sous-m
   Licence : Creative Commons Attribution - Pas d'utilisation commerciale 4.0 (CC BY-NC 4.0)
   — https://creativecommons.org/licenses/by-nc/4.0/
   → attribution obligatoire, usage non commercial seulement (projet pédagogique : OK)
-  Original : assets/446478__reinsamba__180403_breaking_waves_on_beach.wav (3 min 51, stéréo 44,1 kHz)
+  Original (non conservé dans le projet, à retélécharger sur Freesound) : 3 min 51, stéréo 44,1 kHz
   Version du site : assets/son-vagues.wav (extrait d'1 min à partir de 0:20, passé en mono 22 kHz,
   fondu enchaîné pour une boucle sans couture)
   Consulté le : 13/12/2026
@@ -122,7 +124,7 @@ Fond sous-marin en boucle (sous l'eau)
   « Underwater [Loop] AMB.wav » — DCSFX, Freesound (mis en ligne le 31 oct. 2016)
   https://freesound.org/people/DCSFX/sounds/366159/
   Licence : Creative Commons 0 (domaine public) — https://creativecommons.org/publicdomain/zero/1.0/
-  Original : assets/366159__dcsfx__underwater-loop-amb.wav (4 min)
+  Original (non conservé dans le projet, à retélécharger sur Freesound) : 4 min
   Version du site : assets/son-fond-marin.wav (passé en mono 22 kHz, raccourci à une boucle d'1 min
   avec fondu enchaîné pour une boucle sans couture)
   Consulté le : 13/12/2026
@@ -132,8 +134,9 @@ Mélodie de cloches (sous l'eau, très bas)
   https://freesound.org/people/thatjeffcarter/sounds/141865/
   Licence : Creative Commons Attribution 4.0 (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
   → l'attribution est obligatoire (faite ici et sur references.html)
-  Original : assets/141865__thatjeffcarter__we-listen-melody.wav
-  Utilisé tel quel sur le site (fichier d'origine, non modifié), joué très bas.
+  Original : WAV de Freesound (non conservé dans le projet)
+  Version du site : assets/141865__thatjeffcarter__we-listen-melody.mp3 (converti en MP3 le 14/12/2026,
+  sans autre modification), joué très bas.
   Consulté le : 13/12/2026
 
 ========================================

@@ -5,9 +5,9 @@ Mes chapitres : partie 2 (`css/partie-2.css`, `js/partie-2.js`).
 
 ## Outil
 
-- **Claude Code**, l'assistant de code d'Anthropic, dans l'application de bureau Claude (modèle Claude Opus), les 12 et 13 décembre 2026.
+- **Claude Code**, l'assistant de code d'Anthropic, dans l'application de bureau Claude et dans VS Code (modèle Claude Opus), du 12 au 14 décembre 2026.
 - `AGENTS.md` à la racine décrit le projet pour l'assistant : règles d'accessibilité, Baseline Widely available, `prefers-reduced-motion`, variables Figma, fichiers de chacune. Je l'ai fait mettre à jour à chaque grosse modification.
-- **Modern Web Guidance** : l'outil n'a pas été installé et l'assistant ne s'en est pas servi pendant ces séances. C'est à faire avant le rendu (`npx modern-web-guidance@latest install`).
+- **Modern Web Guidance** : pas installé pendant les deux premières séances (12 et 13 décembre). Installé le 13 décembre (`npx modern-web-guidance@latest install`) : le guide est dans `.agents/skills/modern-web-guidance/`, relié à Claude Code par `.claude/skills/`. À partir de là, l'assistant peut s'appuyer sur ces guides. *(À compléter : préciser pour quelles demandes il s'en est servi.)*
 
 ## Demandes principales
 
@@ -23,8 +23,10 @@ Mes chapitres : partie 2 (`css/partie-2.css`, `js/partie-2.js`).
 6. **Les déchets** qui tombent au défilement du chapitre 04 jusqu'au fond : plus rapides, plus regroupés.
 7. **La page « Sources et crédits ».** Blocs qui glissent vers le haut en apparaissant.
 8. **Le fond marin** avec nos dessins (`ground.svg`, `corall.svg`, `seaweed.svg`) et des algues qui ondulent.
-9. **Le son.** Deux sons Freesound, avec leurs licences dans les sources.
+9. **Le son.** Trois sons Freesound qui suivent la plongée (vagues en surface, fond sous-marin, mélodie très bas), coupés par défaut, avec leurs licences dans les sources.
 10. **Sources sous chaque chiffre**, et un bilan de ce qui reste à rendre (`bilan-rendu.md`).
+11. **Le chapitre 05.** Une pétition (prénom, nom) à la place de la carte « élu·es », et « Faites-nous part de votre engagement » pour le message dans la bouteille.
+12. **La performance**, après le premier passage de Lighthouse : vidéo d'accueil compressée, police chargée sans bloquer la page, décor mis en pause hors de l'écran, fichiers inutilisés retirés, favicon.
 
 ## Ce que j'ai gardé, corrigé ou refusé
 
@@ -39,7 +41,11 @@ Mes chapitres : partie 2 (`css/partie-2.css`, `js/partie-2.js`).
 | Un curseur de volume | **Refusé** : ajouté puis retiré | Inutile une fois la mélodie baissée ; le bouton son suffit. |
 | La musique qui s'arrêtait quand on change d'onglet | **Corrigé** : elle continue | C'était un choix de l'IA, pas le mien. |
 | Des dates de consultation pour les liens « Agir », mises sans que l'IA ait ouvert les pages | **Corrigé** : « lien à rouvrir avant la remise » | Une date de consultation doit être vraie. |
-| Le pied de page | **Retiré** à ma demande, à rétablir | Les consignes l'exigent : il est noté dans `bilan-rendu.md`. |
+| Le pied de page | **Retiré** à ma demande, puis **rétabli** le 13 décembre | Les consignes exigent « Projet pédagogique, non officiel » et le lien vers les sources. Il est transparent pour laisser passer le dégradé. |
+| Une pétition et un bouton « Envoyer » qui laissaient croire que les données partaient quelque part | **Corrigé** : une phrase précise que rien n'est envoyé | Le site est un exercice ; il ne doit pas tromper le visiteur ni ressembler à une vraie campagne. |
+| La vidéo d'accueil de 68 Mo | **Corrigé** : compressée à 10 Mo (1280 × 720, sans son) | Lighthouse et la liste de contrôle (performance) : l'accueil mettait trop de temps à charger. |
+| La mélodie en WAV (8,2 Mo) | **Corrigé** : je l'ai convertie moi-même en MP3 (1,4 Mo), l'IA a mis à jour le code et les crédits | Plus léger à charger ; la licence CC BY 4.0 permet de changer le format, et c'est signalé dans les crédits. |
+| Three.js depuis un CDN, comme le proposent les consignes | **Gardé en copie locale**, avec un commentaire qui l'explique | Le site fonctionne même sans connexion, et il reste complet sans la 3D si elle ne charge pas. |
 | Les sources seulement sur une page à part | **Corrigé** : source et date sous chaque chiffre | La liste de contrôle demande que chaque donnée ait sa source. |
 | Le son coupé par défaut, l'arrêt du mouvement en mode réduit, le bouton pause | **Gardé** | C'est demandé par la liste de contrôle (son, mouvement). |
 | La grande bulle qui saccadait au défilement | **Corrigé** : mouvement lissé | Elle sautait d'une cible à l'autre ; elle glisse maintenant sans à-coups. |

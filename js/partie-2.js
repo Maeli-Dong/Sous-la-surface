@@ -364,7 +364,7 @@
      Le son suit la plongée :
        - en surface (accueil) : les vagues sur la plage (reinsamba, CC BY-NC 4.0) ;
        - sous l'eau : le fond sous-marin (DCSFX, CC0) et, très bas, une mélodie de cloches
-         (thatjeffcarter, CC BY 4.0, fichier d'origine non modifié).
+         (thatjeffcarter, CC BY 4.0, original converti en MP3 pour l'alléger).
      On passe de l'un à l'autre en fondu pendant la plongée du hero ; une piste ne démarre
      qu'au moment où on l'entend (la musique commence donc sous l'eau). Fondu à l'activation
      et à l'arrêt. Le son continue quand on change d'onglet. Fichiers chargés au premier clic. */
@@ -375,7 +375,7 @@
     const tracks = [
       { el: new Audio(), src: 'assets/son-vagues.wav', level: 0.22, under: false },   // surface
       { el: new Audio(), src: 'assets/son-fond-marin.wav', level: 0.18, under: true },  // discret : un fond
-      { el: new Audio(), src: 'assets/141865__thatjeffcarter__we-listen-melody.wav', level: 0.08, under: true },  // très bas, en fond
+      { el: new Audio(), src: 'assets/141865__thatjeffcarter__we-listen-melody.mp3', level: 0.08, under: true },  // très bas, en fond
     ];
     tracks.forEach((t) => { t.el.loop = true; t.el.preload = 'none'; });
     let on = false, fadeId = 0, mix = 0;   // mix : 0 (silence) → 1 (fondu terminé)

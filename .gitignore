@@ -12,3 +12,7 @@ assets/446478__reinsamba__180403_breaking_waves_on_beach.wav
 
 # Lien local vers .agents/skills (Git sous Windows le recopierait en double)
 .claude/skills/
+assets/141865__thatjeffcarter__we-listen-melody.wav
+# Conversions MP3 des originaux complets, plus lourdes que les extraits d'1 min utilisés par le site
+assets/366159__dcsfx__underwater-loop-amb.mp3
+assets/446478__reinsamba__180403_breaking_waves_on_beach.mp3
