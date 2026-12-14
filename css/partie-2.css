@@ -126,7 +126,9 @@
   stroke: color-mix(in oklab, color-mix(in oklab, var(--c) 65%, #24374c) calc(100% - var(--bleach) * 100%), color-mix(in oklab, var(--bone) 70%, #24374c));
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
-  transition: fill 0.6s linear, stroke 0.6s linear;
+  /* Pas de transition sur fill/stroke : --bleach suit déjà le défilement image par image
+     (partie-2.js). Une transition relancée à chaque image ferait repeindre les coraux
+     en continu pour rien (performance). */
 }
 .reef__c--flat { stroke: none; }          /* formes de coral long : le contour vient de .reef__line */
 .reef__line { fill: none; }
@@ -146,7 +148,8 @@
 .reef__sway--3 { transform-origin: 300px 380px; animation-duration: 9s;  animation-delay: -4s; animation-direction: alternate-reverse; }
 .reef__sway--4 { transform-origin: 300px 760px; animation-duration: 11s; animation-delay: -1s; animation-direction: alternate-reverse; }
 @keyframes reef-sway { from { rotate: -2deg; } to { rotate: 2.5deg; } }
-.is-paused .reef__sway { animation-play-state: paused; }
+.is-paused .reef__sway,
+.is-offscreen .reef__sway { animation-play-state: paused; }   /* hors de l'écran : en pause (partie-2.js, §7) */
 @media (prefers-reduced-motion: reduce) {
   .reef__sway { animation: none; }
 }
@@ -526,7 +529,9 @@ body > .site-footer {
 @keyframes weed-sway { from { rotate: -5deg; } to { rotate: 6deg; } }
 @keyframes leaf-sway { from { rotate: -7deg; } to { rotate: 7deg; } }
 .is-paused .seabed__weed,
-.is-paused .weed__leaf { animation-play-state: paused; }
+.is-paused .weed__leaf,
+.is-offscreen .seabed__weed,
+.is-offscreen .weed__leaf { animation-play-state: paused; }   /* hors de l'écran : en pause (partie-2.js, §7) */
 @media (prefers-reduced-motion: reduce) {
   .seabed__weed, .weed__leaf { animation: none; }
 }

@@ -6,6 +6,7 @@
    4. 05 · le message dans la bouteille : on coche, le texte s'écrit tout seul
    5. 04 → 05 · les déchets qui coulent jusqu'au fond
    6. le son d'ambiance (bouton sous « pause », coupé par défaut)
+   7. performance : coraux et algues en pause quand ils sont hors de l'écran
    L'apparition douce (.reveal), la navigation et le décor viennent de partie-1.js.
    Sans JS : tous les textes et chiffres restent dans le HTML.
    ========================================================= */
@@ -83,12 +84,17 @@
   const reefChapter = document.querySelector('.chapter--recifs');
   if (reefs.length && reefChapter) {
     let ticking = false;
+    let lastBleach = '';
     const bleach = () => {
       ticking = false;
       const r = reefChapter.getBoundingClientRect();
       // en couleurs à l'arrivée dans le chapitre → blanchis vers sa fin
       const p = (innerHeight - r.top) / (r.height);
       const v = Math.min(1, Math.max(0, (p - 0.4) / 0.5)).toFixed(3);
+      // Performance : on ne réécrit la variable que si elle change (hors du chapitre,
+      // elle reste à 0 ou 1) ; sinon le navigateur recalcule et repeint les coraux pour rien.
+      if (v === lastBleach) return;
+      lastBleach = v;
       reefs.forEach((r) => r.style.setProperty('--bleach', v));
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(bleach); } }, { passive: true });
@@ -299,9 +305,13 @@
       }
     };
 
+    let wasAway = null;
     const render = () => {
       const away = scrollY < start - innerHeight * 0.5;
-      trash.style.visibility = away ? 'hidden' : '';
+      if (away !== wasAway) {             // on n'écrit le style que lorsqu'il change
+        wasAway = away;
+        trash.style.visibility = away ? 'hidden' : '';
+      }
       if (away) return;
       for (const it of items) {
         // il coule plus vite que la page ; quand le sol le rattrape, il y reste posé
@@ -334,8 +344,16 @@
       root.classList.toggle('has-trash', on);
       if (on) { measure(); render(); kick(); }
     };
-    addEventListener('scroll', () => { if (on) { render(); kick(); } }, { passive: true });
-    new ResizeObserver(() => { if (on) { measure(); render(); } }).observe(document.body);
+    // Performance : au défilement, on demande seulement une image (kick) ; le dessin se fait
+    // une fois par image dans frame(), au lieu d'être fait deux fois (ici + dans frame).
+    addEventListener('scroll', () => { if (on) kick(); }, { passive: true });
+    // Les changements de taille arrivent en rafale (contenu qui apparaît, fenêtre redimensionnée) :
+    // on les regroupe en une seule mesure par image pour éviter les recalculs de mise en page répétés.
+    let measureRaf = 0;
+    new ResizeObserver(() => {
+      if (!on || measureRaf) return;
+      measureRaf = requestAnimationFrame(() => { measureRaf = 0; measure(); render(); });
+    }).observe(document.body);
     new MutationObserver(kick).observe(root, { attributes: true, attributeFilter: ['class'] });  // bouton pause
     motionQuery.addEventListener('change', setup);
     setup();
@@ -413,5 +431,18 @@
       if (on) play();
       else stop();
     });
+  }
+
+  /* ---------- 7. Performance : décor en pause hors de l'écran ----------
+     Les coraux et les algues se balancent en boucle (animations CSS). Ce sont des
+     éléments SVG : le navigateur doit les repeindre à chaque image, même quand on ne
+     les voit pas (Lighthouse : « non-composited animations »). On met donc leurs
+     animations en pause tant qu'ils sont hors de l'écran (.is-offscreen, partie-2.css). */
+  const decor = document.querySelectorAll('.reef, .seabed');
+  if (decor.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
+    }, { rootMargin: '100px 0px' });   // reprend un peu avant d'entrer à l'écran
+    decor.forEach((el) => io.observe(el));
   }
 })();
